@@ -2,17 +2,14 @@ package universite_paris8.iut.epereira.lunaria.modele;
 
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import universite_paris8.iut.epereira.lunaria.controleur.GestionInventaire;
 import universite_paris8.iut.epereira.lunaria.modele.Craft.*;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Ennemis.Adepte;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Ennemis.Aigle;
+import universite_paris8.iut.epereira.lunaria.modele.acteurs.Ennemis.Ennemi;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.mobPassif.Aleksa;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.mobPassif.Mouton;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.mobPassif.PNJ;
-import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Planche;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Terre;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,14 +23,12 @@ public class Environement {
     //rajouter une liste de spawns
     private ArrayList<PNJ> pnjs;
     private List<Acteur> acteursASupprimer = new ArrayList<>();
+    private List<Ennemi> EnnemiASpawner = new ArrayList<>();
     // Spawner pour les ennemis
-    private Adepte spawnerAdepte;
-    private Aigle spawnerAigle;
     private BooleanProperty etatJour;    //permet de savoir si on est le jour ou la nuit
     //true=jour, false=nuit
     private Inventaire marchand;
     private ArrayList<Craft> listeCraft;
-    //private ObservableList<Craft> craftingListVue;
 
     public Environement(int width, int height) {
         this.terrain = new Terrain(width / ConfigurationJeu.TAILLE_TUILE, height / ConfigurationJeu.TAILLE_TUILE);
@@ -41,37 +36,33 @@ public class Environement {
         hero.initialiserHero();
         pnjs = new ArrayList<>();
         acteurs = new ArrayList<>();
-        //craftingListVue = FXCollections.observableArrayList();
         listeCraft = new ArrayList<>();
-
         listeCraft.add(new CraftHacheBois(this));
         listeCraft.add(new CraftPiocheBois(this));
         listeCraft.add(new CraftHachePierre(this));
         listeCraft.add(new CraftPiochePierre(this));
-
         acteurs.add(new Mouton(20, 1, this, 500, 400));
-
         acteurs.add(new Aleksa(100, 1, this, 800, 400));
-
         acteurs.add(hero);
-
         this.height = height;
         this.width = width;
-
-        spawnerAdepte = new Adepte(1, 1, 1, 50, this, hero, 0, 0,5);
-        spawnerAigle = new Aigle(1, 1, 1, 50, this, hero, 0, 0,5);
+        EnnemiASpawner.add( new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
+        EnnemiASpawner.add(new Aigle(1, 1, 1, 50, this, hero, 0, 0,5));
         this.etatJour =new SimpleBooleanProperty(true);
         initTest();
-        spawnerAdepte = new Adepte(1, 1, 1, 50, this, hero, 0, 0,5);
+        EnnemiASpawner.add(new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
         this.etatJour.set(true);
     }
 
     public void update() { //faire agir tout le monde et supprimer les morts
-        spawnerAdepte.spawner();
-        spawnerAigle.spawner();
-        spawnerAdepte.spawner(); //faire plutot une classe qui gere les spawns (reservoir de spawn dans env)
+        spawnerActeurs();
         supprimerActeursMarques();
         getHero().saciete();
+    }
+
+    public void spawnerActeurs() {
+        for(Ennemi ennemi : EnnemiASpawner)
+            ennemi.spawner();
     }
 
 

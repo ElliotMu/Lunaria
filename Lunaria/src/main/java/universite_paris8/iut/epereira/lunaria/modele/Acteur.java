@@ -54,7 +54,7 @@ public abstract class Acteur {
         collision = env.getTerrain().estEnCollision(this);
         auSol = env.getTerrain().estAuSol(this);
     }
-
+    public abstract void loot();
     public abstract void deplacement();
     public abstract void agit();
     public void updateVisualPosition() {
@@ -99,7 +99,6 @@ public abstract class Acteur {
         }
         updateVisualPosition();
     }
-    public abstract void loot();
 
     public void estMort(){
         env.retirer(this);
@@ -162,13 +161,4 @@ public abstract class Acteur {
         return vitesseX;
     }
 
-    @Override
-    public String toString() {
-        return "Acteur{" +
-                ", pv=" + pv +
-                ", id='" + id + '\'' +
-                ", x=" + x +
-                ", y=" + y +
-                '}';
-    }
 }

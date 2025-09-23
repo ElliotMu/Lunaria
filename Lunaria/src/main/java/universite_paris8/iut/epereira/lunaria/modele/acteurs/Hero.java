@@ -32,7 +32,7 @@ public class Hero extends Acteur {
     private int quantiteItem;
 
     public Hero(Environement env) {
-        super(100,10,env,100,500);
+        super(100,10,env,100,300);
         actions = new ArrayList<>();
         inv = new Inventaire(27);
         remplirAction();

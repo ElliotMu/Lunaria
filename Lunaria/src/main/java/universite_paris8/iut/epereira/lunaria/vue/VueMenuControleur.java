@@ -1,4 +1,4 @@
-package universite_paris8.iut.epereira.lunaria.controleur;
+package universite_paris8.iut.epereira.lunaria.vue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
