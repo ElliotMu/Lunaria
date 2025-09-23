@@ -55,23 +55,6 @@ public abstract class Acteur {
         auSol = env.getTerrain().estAuSol(this);
     }
 
-    // Main character
-    public Acteur(Environement env) {
-        ecu = new SimpleIntegerProperty(0);
-        this.env = env;
-        pv = 100;
-        this.vitesseX = 3;
-
-        this.posX = 900;
-        this.posY = 100;
-
-        this.x = new SimpleDoubleProperty(900);
-        this.y = new SimpleDoubleProperty(100);
-
-        id = "A"+0;
-        collision = env.getTerrain().estEnCollision(this);
-        auSol = env.getTerrain().estAuSol(this);
-    }
     public abstract void deplacement();
     public abstract void agit();
     public void updateVisualPosition() {

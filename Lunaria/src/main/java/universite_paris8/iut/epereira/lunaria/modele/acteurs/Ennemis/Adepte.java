@@ -2,6 +2,7 @@ package universite_paris8.iut.epereira.lunaria.modele.acteurs.Ennemis;
 
 import universite_paris8.iut.epereira.lunaria.modele.Environement;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
+import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.ViandeDeMouton;
 
 import java.util.*;
 
@@ -18,7 +19,7 @@ public class Adepte extends EnnemiTerrestre{
     @Override
     public void loot() {
         if (getPv() <= 0) {
-
+            getEnv().getHero().getInv().ajouterItem(new ViandeDeMouton());
         }
     }
 

@@ -210,7 +210,6 @@ public abstract class Ennemi extends Acteur {
                 new KeyFrame(Duration.seconds(cooldown), e -> {
                     if (!getEnv().getActeursASupprimer().contains(finalActeur)) {
                         finalActeur.attackOnCooldown = false;
-                        System.out.println("Ennemi peut attaquer à nouveau");
                     }
                 })
         );

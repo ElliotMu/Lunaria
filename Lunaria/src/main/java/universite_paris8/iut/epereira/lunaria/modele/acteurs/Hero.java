@@ -32,7 +32,7 @@ public class Hero extends Acteur {
     private int quantiteItem;
 
     public Hero(Environement env) {
-        super(env);
+        super(100,10,env,100,500);
         actions = new ArrayList<>();
         inv = new Inventaire(27);
         remplirAction();
@@ -150,7 +150,8 @@ public class Hero extends Acteur {
 
     @Override
     public void loot() {
-
+        if(getPv() <= 0)
+            setEcu(0);
     }
 
     public boolean estDansRange(int tuileX, int tuileY) {
