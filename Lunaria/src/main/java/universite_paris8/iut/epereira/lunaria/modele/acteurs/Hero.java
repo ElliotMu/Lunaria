@@ -113,7 +113,6 @@ public class Hero extends Acteur {
                 acteursATouches = true;
 
                 if (acteur.getPv() <= 0) {
-                    setEcu(ecu.get() + acteur.getEcu());
                     System.out.println("Ennemi vaincu !");
                     acteursASupprimer.add(acteur);
                 }

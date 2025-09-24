@@ -65,7 +65,6 @@ public class Environement {
             ennemi.spawner();
     }
 
-
     public void marquerPourSuppression(Acteur acteur) {
         acteursASupprimer.add(acteur);
     }
@@ -109,15 +108,6 @@ public class Environement {
 
     public ArrayList<Acteur> getActeurs() {
         return acteurs;
-    }
-
-    public Acteur getActeur(String id) {
-        for (Acteur a : this.acteurs) {
-            if (a.getId().equals(id)) {
-                return a;
-            }
-        }
-        return null;
     }
 
     public void ajouter(Acteur a) {
@@ -189,7 +179,6 @@ public class Environement {
         Item item = new Terre();
         hero.getInv().getListeditem().set(19, item);
         hero.getInv().getQuantite()[19].set(10);
-
     }
 
 }

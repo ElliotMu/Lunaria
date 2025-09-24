@@ -22,7 +22,7 @@ public abstract class Ennemi extends Acteur {
     public static final int MODE_INACTIF = 0;    // Ne bouge pas, n'attaque pas
     public static final int MODE_AGGRESSIF = 1;  // Poursuit activement le héros
     public static final int MODE_PATROUILLE = 2; // Patrouille dans une zone et devient agressif si le héros s'approche
-
+    private long dernierSpawn = 0;
     private int mode;
     private long dernierChangementMode;
     private double zonePatrouilleX; // Point central de patrouille
@@ -232,9 +232,21 @@ public abstract class Ennemi extends Acteur {
     }
 
 
-    public abstract boolean conditionApparation();
-
+    public boolean conditionApparation(){
+        if (nocture()) {
+            long maintenant = System.currentTimeMillis();
+            return (maintenant - getDernierSpawn()) > 90000 &&
+                    rdm.nextInt(100) < 30; // 30% de chance
+        } else {
+            return false;
+        }
+    }
+    public abstract boolean nocture();
     public abstract void spawner();
+
+    public long getDernierSpawn() {
+        return dernierSpawn;
+    }
 
     public int getDegat() {
         return degat;
@@ -269,6 +281,10 @@ public abstract class Ennemi extends Acteur {
     }
     public boolean getDirectionPatrouille(){
         return this.directionPatrouille;
+    }
+
+    public void setDernierSpawn(long dernierSpawn) {
+        this.dernierSpawn = dernierSpawn;
     }
 
     public void setDirectionPatrouille(boolean directionPatrouille) {

@@ -96,30 +96,18 @@ public class BarresStatut extends Pane {
                 removeGlow.play();
             }
         }
-
-        public int getValeurActuelle() {
-            return valeurActuelle;
-        }
-
-        public int getValeurMax() {
-            return valeurMax;
-        }
     }
-
     // Les deux barres
     private BarreIndividuelle barreVie;
     private BarreIndividuelle barreFaim;
 
     public BarresStatut(int pvMax, int faimMax, int largeur, int hauteurBarre) {
         VBox container = new VBox(10); // Espacement de 10 pixels entre les barres
-
         // Créer les barres
         barreVie = new BarreIndividuelle("Vie", pvMax, largeur, hauteurBarre, Color.LIMEGREEN);
         barreFaim = new BarreIndividuelle("Faim", faimMax, largeur, hauteurBarre, Color.CHOCOLATE);
-
         container.getChildren().addAll(barreVie, barreFaim);
         getChildren().add(container);
-
         setPrefSize(largeur, (hauteurBarre + 30) * 2); // +30 pour labels et espacement
     }
 
