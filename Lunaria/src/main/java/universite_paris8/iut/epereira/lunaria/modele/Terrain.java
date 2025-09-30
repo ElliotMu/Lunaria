@@ -231,19 +231,24 @@ public class Terrain {
         // Vérifier les tuiles aux bords du cercle de collision
         for (int y = minTileY; y <= maxTileY; y++) {
             for (int x = minTileX; x <= maxTileX; x++) {
-                if (tangibilite[y][x]) {
-                    double tuileCentreX = x * ConfigurationJeu.TAILLE_TUILE + ConfigurationJeu.TAILLE_TUILE / 2;
-                    double tuileCentreY = y * ConfigurationJeu.TAILLE_TUILE + ConfigurationJeu.TAILLE_TUILE / 2;
+                if (tangible(y, x, centreX, centreY, rayon)) return true;
+            }
+        }
+        return false;
+    }
 
-                    // Calcul de distance
-                    double distX = Math.abs(centreX - tuileCentreX);
-                    double distY = Math.abs(centreY - tuileCentreY);
+    private boolean tangible(int y, int x, double centreX, double centreY, double rayon) {
+        if (tangibilite[y][x]) {
+            double tuileCentreX = x * ConfigurationJeu.TAILLE_TUILE + ConfigurationJeu.TAILLE_TUILE / 2;
+            double tuileCentreY = y * ConfigurationJeu.TAILLE_TUILE + ConfigurationJeu.TAILLE_TUILE / 2;
 
-                    // Test de collision avec une petite marge de tolérance
-                    if (distX < (ConfigurationJeu.TAILLE_TUILE / 2 + rayon - 2) && distY < (ConfigurationJeu.TAILLE_TUILE / 2 + rayon - 2)) {
-                        return true;
-                    }
-                }
+            // Calcul de distance
+            double distX = Math.abs(centreX - tuileCentreX);
+            double distY = Math.abs(centreY - tuileCentreY);
+
+            // Test de collision avec une petite marge de tolérance
+            if (distX < (ConfigurationJeu.TAILLE_TUILE / 2 + rayon - 2) && distY < (ConfigurationJeu.TAILLE_TUILE / 2 + rayon - 2)) {
+                return true;
             }
         }
         return false;
