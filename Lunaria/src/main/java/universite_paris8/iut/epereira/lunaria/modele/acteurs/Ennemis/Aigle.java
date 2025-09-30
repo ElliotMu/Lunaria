@@ -38,6 +38,6 @@ public class Aigle extends EnnemiVolant{
     }
     @Override
     public boolean conditionApp() {
-        return this.getEnv().getEtatJour().getValue();
+        return getEnv().getEtatJour().getValue();
     }
 }

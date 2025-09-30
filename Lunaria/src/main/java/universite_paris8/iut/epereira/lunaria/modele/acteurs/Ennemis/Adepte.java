@@ -6,10 +6,10 @@ import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.ViandeDe
 
 import static universite_paris8.iut.epereira.lunaria.modele.ConfigurationJeu.rdm;
 
-public class Adepte extends EnnemiTerrestre{
+public class Adepte extends EnnemiTerrestre {
 
     public Adepte(int pv, int v, int degat, int range, Environement env, Hero hero, double x, double y, int cooldown) {
-        super(pv, v, degat, range, env, hero, x, y,cooldown);
+        super(pv, v, degat, range, env, hero, x, y, cooldown);
         ecu.set(2);
     }
 
@@ -21,21 +21,21 @@ public class Adepte extends EnnemiTerrestre{
         }
     }
 
-        @Override
-        public void spawner(){
-            if (!peutSpawn())
-                return;
+    @Override
+    public void spawner() {
+        if (!peutSpawn())
+            return;
 
-            double x = rdm.nextDouble() * getEnv().getWidth();
-            double y = trouverHauteurSol(x) - 20;
-            int pv = 15 + rdm.nextInt(10);
-            int vitesse = 1 + rdm.nextInt(2);
-            int degats = 8 + rdm.nextInt(5);
+        double x = rdm.nextDouble() * getEnv().getWidth();
+        double y = trouverHauteurSol(x) - 20;
+        int pv = 15 + rdm.nextInt(10);
+        int vitesse = 1 + rdm.nextInt(2);
+        int degats = 8 + rdm.nextInt(5);
 
-            Adepte nouvelAdepte = new Adepte(pv, vitesse, degats, range, getEnv(), hero, x, y,getCooldown());
-            getEnv().ajouter(nouvelAdepte);
-            setDernierSpawn(System.currentTimeMillis());
-        }
+        Adepte nouvelAdepte = new Adepte(pv, vitesse, degats, range, getEnv(), hero, x, y, getCooldown());
+        getEnv().ajouter(nouvelAdepte);
+        setDernierSpawn(System.currentTimeMillis());
+    }
 
     @Override
     public boolean conditionApp() {

@@ -65,8 +65,6 @@ public abstract class Craft {
     }
 
 
-
-
     public Item crafting(){
         if(craftable()){
             //parcours de la liste d item de la recette
@@ -113,9 +111,6 @@ public abstract class Craft {
         }
         return quantiteAPrendre;
     }
-
-
-
 
     public Item getResultat(){
         return resultat;
