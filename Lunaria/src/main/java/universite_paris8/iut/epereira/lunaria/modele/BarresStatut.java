@@ -30,29 +30,37 @@ public class BarresStatut extends Pane {
             this.valeurMax = valeurMax;
             this.valeurActuelle = valeurMax;
             this.couleurPrincipale = couleurPrincipale;
+            initLabel(nom, valeurMax);
+            initFond(largeur, hauteur);
+            initValeur(largeur, hauteur, couleurPrincipale);
+            initPlacement();
 
-            // Label de la barre
-            label = new Text(nom + ": " + valeurActuelle + "/" + valeurMax);
-            label.setFont(Font.font(12));
-            label.setFill(Color.WHITE);
+            getChildren().addAll(label, barreFond, barreValeur);
+            setPrefSize(largeur, hauteur + 20); // +20 pour le label
+        }
 
-            // Fond gris
+        private void initPlacement() {
+            label.setY(-5);
+            barreFond.setY(5);
+            barreValeur.setY(5);
+        }
+
+        private void initValeur(int largeur, int hauteur, Color couleurPrincipale) {
+            barreValeur = new Rectangle(largeur, hauteur);
+            barreValeur.setFill(couleurPrincipale);
+        }
+
+        private void initFond(int largeur, int hauteur) {
             barreFond = new Rectangle(largeur, hauteur);
             barreFond.setFill(Color.DARKGRAY);
             barreFond.setStroke(Color.BLACK);
             barreFond.setStrokeWidth(1);
+        }
 
-            // Barre de valeur
-            barreValeur = new Rectangle(largeur, hauteur);
-            barreValeur.setFill(couleurPrincipale);
-
-            // Positionnement
-            label.setY(-5); // Au-dessus de la barre
-            barreFond.setY(5);
-            barreValeur.setY(5);
-
-            getChildren().addAll(label, barreFond, barreValeur);
-            setPrefSize(largeur, hauteur + 20); // +20 pour le label
+        private void initLabel(String nom, int valeurMax) {
+            label = new Text(nom + ": " + valeurActuelle + "/" + valeurMax);
+            label.setFont(Font.font(12));
+            label.setFill(Color.WHITE);
         }
 
         public void mettreAJour(int nouvelleValeur) {
@@ -61,26 +69,17 @@ public class BarresStatut extends Pane {
             // Limiter la valeur entre 0 et max
             this.valeurActuelle = Math.max(0, Math.min(nouvelleValeur, valeurMax));
 
-            // Mettre à jour le label
             label.setText(nom + ": " + valeurActuelle + "/" + valeurMax);
 
-            // Calculer la largeur proportionnelle
             double ratio = (double) valeurActuelle / valeurMax;
             double nouvelleWidth = barreFond.getWidth() * ratio;
             barreValeur.setWidth(nouvelleWidth);
 
-            // Changer la couleur selon le niveau
-            Color couleurActuelle;
-            if (ratio < 0.25) {
-                couleurActuelle = Color.RED;
-            } else if (ratio < 0.5) {
-                couleurActuelle = Color.ORANGE;
-            } else {
-                couleurActuelle = couleurPrincipale;
-            }
-            barreValeur.setFill(couleurActuelle);
+            changementCouleur(ratio);
+            effetVisuel(ancienneValeur);
+        }
 
-            // Effets visuels
+        private void effetVisuel(int ancienneValeur) {
             if (valeurActuelle < ancienneValeur) {
                 // Perte de valeur - flash rouge
                 FadeTransition flash = new FadeTransition(Duration.millis(150), barreValeur);
@@ -95,6 +94,18 @@ public class BarresStatut extends Pane {
                 );
                 removeGlow.play();
             }
+        }
+
+        private void changementCouleur(double ratio) {
+            Color couleurActuelle;
+            if (ratio < 0.25) {
+                couleurActuelle = Color.RED;
+            } else if (ratio < 0.5) {
+                couleurActuelle = Color.ORANGE;
+            } else {
+                couleurActuelle = couleurPrincipale;
+            }
+            barreValeur.setFill(couleurActuelle);
         }
     }
     // Les deux barres
