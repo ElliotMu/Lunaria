@@ -4,8 +4,6 @@ package universite_paris8.iut.epereira.lunaria.modele;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import static universite_paris8.iut.epereira.lunaria.modele.Acteur.random;
-
 public class Terrain {
     private int width;
     private int height;
@@ -29,26 +27,59 @@ public class Terrain {
         this.width = width;
         this.height = height;
         tableau = FXCollections.observableArrayList();
-        initTableau(ConfigurationJeu.WIDTH_TILES, ConfigurationJeu.HEIGHT_TILES);
+        initTableau();
 
         initTangibilite();
     }
-    public void initTableau(int width, int height) {
-        this.width = width;
-        this.height = height;
-
+    public void initTableau() {
         tableau.clear();
-
         int profondeurTerre = 6;
         int hauteurHerbe = 1;
         int profondeurPierre = 13;
         int profondeurCiel = ConfigurationJeu.HEIGHT_TILES - profondeurTerre - hauteurHerbe - profondeurPierre;
-
-        // CRÉER UN LÉGER RELIEF
         int[] hauteurSol = new int[width];
         int niveauSolBase = profondeurCiel + hauteurHerbe;
+        relief(hauteurSol, niveauSolBase);
+        generationTerrainDeBase(hauteurSol, profondeurTerre);
+        pocheDePierre(niveauSolBase);
+        foretPrincipale(hauteurSol);
+        arbresSupp(hauteurSol);
+        buisson(hauteurSol);
+        boisSol(hauteurSol);
+        initTangibilite();
+    }
 
-        // Générer un léger relief naturel (max +/- 4 blocs)
+    private void boisSol(int[] hauteurSol) {
+        for (int i = 0; i < 3; i++) {
+            int x = (int)(Math.random() * width);
+            int surfaceY = hauteurSol[x] - 1;
+            if (x >= 0 && x < width && tableau.get(getPos(x, surfaceY)) == 0) {
+                tableau.set(getPos(x, surfaceY), 5); // bois
+            }
+        }
+    }
+
+    private void buisson(int[] hauteurSol) {
+        for (int x = 0; x < width; x += 4) {
+            int surfaceY = hauteurSol[x] - 1;
+            if (Math.random() < 0.3 && estPositionLibre(x, surfaceY, 1)) {
+                tableau.set(getPos(x, surfaceY), 3); // buisson
+            }
+        }
+    }
+
+    private void arbresSupp(int[] hauteurSol) {
+        for (int i = 0; i < 4; i++) {
+            int x = 5 + (int)(Math.random() * (width - 10));
+            int surfaceY = hauteurSol[x] - 1;
+            if (estPositionLibre(x, surfaceY, 3)) {
+                int hauteurArbre = 5 + (int)(Math.random() * 3);
+                creerArbre(x, surfaceY, hauteurArbre);
+            }
+        }
+    }
+
+    private void relief(int[] hauteurSol, int niveauSolBase) {
         for (int x = 0; x < width; x++) {
             double ondulation = 2 * Math.sin(x * 0.05) + 1 * Math.sin(x * 0.1);
             hauteurSol[x] = niveauSolBase + (int)ondulation;
@@ -56,8 +87,30 @@ public class Terrain {
             // Garder dans des limites raisonnables
             hauteurSol[x] = Math.max(niveauSolBase - 3, Math.min(niveauSolBase + 3, hauteurSol[x]));
         }
+    }
 
-        // GÉNÉRATION DU TERRAIN DE BASE
+    private void pocheDePierre(int niveauSolBase) {
+        for (int i = 0; i < 5; i++) {
+            int x = 3 + (int)(Math.random() * (width - 6));
+            int y = niveauSolBase + 3 + (int)(Math.random() * 6);
+            creerPochePierreSimple(x, y);
+        }
+    }
+
+    private void foretPrincipale(int[] hauteurSol) {
+        for (int i = 0; i < 8; i++) {
+            int x = 8 + i * (width / 9);
+            if (x >= 2 && x < width - 2) {
+                int surfaceY = hauteurSol[x] - 1;
+                if (estPositionLibre(x, surfaceY, 1)) {
+                    int hauteurArbre = 6 + (int)(Math.random() * 3); // 6-8 blocs
+                    creerArbre(x, surfaceY, hauteurArbre);
+                }
+            }
+        }
+    }
+
+    private void generationTerrainDeBase(int[] hauteurSol, int profondeurTerre) {
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 int niveauSol = hauteurSol[x];
@@ -73,56 +126,6 @@ public class Terrain {
                 }
             }
         }
-
-        // Quelques poches de pierre dans la terre
-        for (int i = 0; i < 5; i++) {
-            int x = 3 + (int)(Math.random() * (width - 6));
-            int y = niveauSolBase + 3 + (int)(Math.random() * 6);
-            creerPochePierreSimple(x, y);
-        }
-
-
-        // Forêt principale - 8 arbres bien espacés
-        for (int i = 0; i < 8; i++) {
-            int x = 8 + i * (width / 9);
-            if (x >= 2 && x < width - 2) {
-                int surfaceY = hauteurSol[x] - 1;
-                if (estPositionLibre(x, surfaceY, 1)) {
-                    int hauteurArbre = 6 + (int)(Math.random() * 3); // 6-8 blocs
-                    creerArbre(x, surfaceY, hauteurArbre);
-                }
-            }
-        }
-
-        // Quelques arbres supplémentaires
-        for (int i = 0; i < 4; i++) {
-            int x = 5 + (int)(Math.random() * (width - 10));
-            int surfaceY = hauteurSol[x] - 1;
-            if (estPositionLibre(x, surfaceY, 3)) {
-                int hauteurArbre = 5 + (int)(Math.random() * 3);
-                creerArbre(x, surfaceY, hauteurArbre);
-            }
-        }
-
-        // BUISSONS
-        for (int x = 0; x < width; x += 4) {
-            int surfaceY = hauteurSol[x] - 1;
-            if (Math.random() < 0.3 && estPositionLibre(x, surfaceY, 1)) {
-                tableau.set(getPos(x, surfaceY), 3); // buisson
-            }
-        }
-
-
-        // Quelques branches tombées
-        for (int i = 0; i < 3; i++) {
-            int x = (int)(Math.random() * width);
-            int surfaceY = hauteurSol[x] - 1;
-            if (x >= 0 && x < width && tableau.get(getPos(x, surfaceY)) == 0) {
-                tableau.set(getPos(x, surfaceY), 5); // bois
-            }
-        }
-
-        initTangibilite();
     }
 
 
@@ -131,7 +134,6 @@ public class Terrain {
             return;
         }
 
-        // Petite poche 3x3
         for (int dy = -1; dy <= 1; dy++) {
             for (int dx = -1; dx <= 1; dx++) {
                 int x = centreX + dx;
@@ -162,7 +164,6 @@ public class Terrain {
             return;
         }
 
-        // Tronc
         for (int i = 0; i < hauteur; i++) {
             int posY = y - i;
             if (posY >= 0 && posY < height) {
