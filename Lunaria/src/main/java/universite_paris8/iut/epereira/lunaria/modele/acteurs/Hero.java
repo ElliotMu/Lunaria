@@ -13,6 +13,7 @@ import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Herbe;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Planche;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Terre;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Armes.EpeeEnBois;
+import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Interfaces.Consommable;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.Hache;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.HacheBois;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.Pioche;
@@ -261,6 +262,18 @@ public class Hero extends Acteur {
             }
         }
     }
+
+    public boolean consommerItem(Item itemEquipe) {
+        if (itemEquipe instanceof Consommable) {
+            Consommable consommable = (Consommable) itemEquipe;
+            consommable.consommer(this);
+            // Retirer l'item de l'inventaire
+            int positionEquipe = inv.getItemEquipe();
+            return true;
+        }
+        return false;
+    }
+
     public void saciete(){
         compteurFaim++;
         if (compteurFaim >= INTERVALLE_FAIM) {
@@ -431,4 +444,6 @@ public class Hero extends Acteur {
                 }
             }
         }
+
+
 }

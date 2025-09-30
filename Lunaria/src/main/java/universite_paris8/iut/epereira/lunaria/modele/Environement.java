@@ -46,11 +46,11 @@ public class Environement {
         acteurs.add(hero);
         this.height = height;
         this.width = width;
-        EnnemiASpawner.add( new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
-        EnnemiASpawner.add(new Aigle(1, 1, 1, 50, this, hero, 0, 0,5));
-        this.etatJour =new SimpleBooleanProperty(true);
+        EnnemiASpawner.add(new Adepte(1, 1, 1, 50, this, hero, 0, 0, 5));
+        EnnemiASpawner.add(new Aigle(1, 1, 1, 50, this, hero, 0, 0, 5));
+        this.etatJour = new SimpleBooleanProperty(true);
         initTest();
-        EnnemiASpawner.add(new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
+        EnnemiASpawner.add(new Adepte(1, 1, 1, 50, this, hero, 0, 0, 5));
         this.etatJour.set(true);
     }
 
@@ -61,7 +61,7 @@ public class Environement {
     }
 
     public void spawnerActeurs() {
-        for(Ennemi ennemi : EnnemiASpawner)
+        for (Ennemi ennemi : EnnemiASpawner)
             ennemi.spawner();
     }
 
@@ -169,10 +169,9 @@ public class Environement {
             etatJour.set(true);
     }
 
-    public BooleanProperty getEtatJour(){
+    public BooleanProperty getEtatJour() {
         return etatJour;
     }
-
 
 
     public void initTest() {
@@ -180,5 +179,21 @@ public class Environement {
         hero.getInv().getListeditem().set(19, item);
         hero.getInv().getQuantite()[19].set(10);
     }
+
+    public boolean placerBloc(int tuileX, int tuileY,Item itemEquipe) {
+        if (itemEquipe != null)
+            if (terrain.getTableau().get(terrain.getPos(tuileX, tuileY)) == 0) {
+                if (hero.estDansRange(tuileX, tuileY)) {
+                    int typeBloc = terrain.getTableau().get(terrain.getPos(tuileX, tuileY));
+
+                    if (hero.getInv().getItemEquipeSousFormeItem().peutEtrePlaceSur(typeBloc)) {
+                        hero.placerBloc(tuileX, tuileY);
+                        return true;
+                    }
+                }
+            }
+        return false;
+    }
+
 
 }
