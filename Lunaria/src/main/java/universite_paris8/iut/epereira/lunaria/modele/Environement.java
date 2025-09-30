@@ -37,21 +37,36 @@ public class Environement {
         pnjs = new ArrayList<>();
         acteurs = new ArrayList<>();
         listeCraft = new ArrayList<>();
+
+        initListeCraft();
+        InitActeurs();
+        initEnnemieASpawner();
+
+        this.height = height;
+        this.width = width;
+        this.etatJour =new SimpleBooleanProperty(true);
+        this.etatJour.set(true);
+
+        initTest();
+    }
+
+    private void initEnnemieASpawner() {
+        EnnemiASpawner.add( new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
+        EnnemiASpawner.add(new Aigle(1, 1, 1, 50, this, hero, 0, 0,5));
+        EnnemiASpawner.add(new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
+    }
+
+    private void initListeCraft() {
         listeCraft.add(new CraftHacheBois(this));
         listeCraft.add(new CraftPiocheBois(this));
         listeCraft.add(new CraftHachePierre(this));
         listeCraft.add(new CraftPiochePierre(this));
+    }
+
+    private void InitActeurs() {
         acteurs.add(new Mouton(20, 1, this, 500, 400));
         acteurs.add(new Aleksa(100, 1, this, 800, 400));
         acteurs.add(hero);
-        this.height = height;
-        this.width = width;
-        EnnemiASpawner.add( new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
-        EnnemiASpawner.add(new Aigle(1, 1, 1, 50, this, hero, 0, 0,5));
-        this.etatJour =new SimpleBooleanProperty(true);
-        initTest();
-        EnnemiASpawner.add(new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
-        this.etatJour.set(true);
     }
 
     public void update() { //faire agir tout le monde et supprimer les morts
