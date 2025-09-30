@@ -24,7 +24,7 @@ public class TestJunit {
 
     @BeforeEach
     public void setUp() {
-        env = new Environement(10,10);
+        env = new Environement();
         env.getHero().getInv().ajouterItem(new Planche(),10);
         env.getHero().getInv().ajouterItem(new Pierre(),10);
         craftPiocheBois = new CraftPiocheBois(env);

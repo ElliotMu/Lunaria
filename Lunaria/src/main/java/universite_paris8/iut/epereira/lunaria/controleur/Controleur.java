@@ -85,7 +85,7 @@ public class Controleur implements Initializable {
     @Override //initialization
     public void initialize(URL url, ResourceBundle resourceBundle) {
         //Création de l'environement
-        env = new Environement(ConfigurationJeu.WIDTH_TILES * ConfigurationJeu.TAILLE_TUILE, ConfigurationJeu.HEIGHT_TILES * ConfigurationJeu.TAILLE_TUILE);
+        env = new Environement();
         // CRÉER LA CAMÉRA
         double largeurCarteComplete = ConfigurationJeu.WIDTH_TILES * ConfigurationJeu.TAILLE_TUILE; // 100 * 16 = 1600
         double hauteurCarteComplete = ConfigurationJeu.HEIGHT_TILES * ConfigurationJeu.TAILLE_TUILE; // 100 * 16 = 1600

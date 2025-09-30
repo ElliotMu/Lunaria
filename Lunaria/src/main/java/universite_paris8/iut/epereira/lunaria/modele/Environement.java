@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Environement {
+    static private Environement uniqueInstance = null;
     private Terrain terrain;
     private Hero hero;
     private int width;
@@ -30,7 +31,9 @@ public class Environement {
     private Inventaire marchand;
     private ArrayList<Craft> listeCraft;
 
-    public Environement(int width, int height) {
+    public Environement() {
+        width = ConfigurationJeu.WIDTH_TILES * ConfigurationJeu.TAILLE_TUILE;
+        height = ConfigurationJeu.HEIGHT_TILES * ConfigurationJeu.TAILLE_TUILE;
         this.terrain = new Terrain(width / ConfigurationJeu.TAILLE_TUILE, height / ConfigurationJeu.TAILLE_TUILE);
         this.hero = new Hero(this);
         hero.initialiserHero();
@@ -44,14 +47,17 @@ public class Environement {
         acteurs.add(new Mouton(20, 1, this, 500, 400));
         acteurs.add(new Aleksa(100, 1, this, 800, 400));
         acteurs.add(hero);
-        this.height = height;
-        this.width = width;
         EnnemiASpawner.add( new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
         EnnemiASpawner.add(new Aigle(1, 1, 1, 50, this, hero, 0, 0,5));
         this.etatJour =new SimpleBooleanProperty(true);
         initTest();
         EnnemiASpawner.add(new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
         this.etatJour.set(true);
+    }
+    public Environement getInstanceof(){
+        if (uniqueInstance == null)
+            uniqueInstance = new Environement();
+        return uniqueInstance;
     }
 
     public void update() { //faire agir tout le monde et supprimer les morts
