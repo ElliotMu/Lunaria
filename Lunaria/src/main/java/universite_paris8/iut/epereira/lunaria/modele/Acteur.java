@@ -16,22 +16,15 @@ public abstract class Acteur {
     private int pv;
     public static int compteur=1;
     private String id;
-
     private double posX, posY;
-
     protected SimpleIntegerProperty ecu;
-
     public DoubleProperty x;
     public DoubleProperty y;
-
     private Environement env;
-
     public double GRAVITE = 0.2;
-
     public boolean collision;
     public boolean auSol;
     public double SAUT = -5;
-
     public boolean attackOnCooldown = false;
     public int cooldownAttack;
 

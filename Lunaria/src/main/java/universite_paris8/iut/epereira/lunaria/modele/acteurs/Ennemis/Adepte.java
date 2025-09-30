@@ -4,12 +4,9 @@ import universite_paris8.iut.epereira.lunaria.modele.Environement;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.ViandeDeMouton;
 
-import java.util.*;
-
 import static universite_paris8.iut.epereira.lunaria.modele.ConfigurationJeu.rdm;
 
 public class Adepte extends EnnemiTerrestre{
-    private static long dernierSpawn = 0;
 
     public Adepte(int pv, int v, int degat, int range, Environement env, Hero hero, double x, double y, int cooldown) {
         super(pv, v, degat, range, env, hero, x, y,cooldown);
@@ -20,12 +17,13 @@ public class Adepte extends EnnemiTerrestre{
     public void loot() {
         if (getPv() <= 0) {
             getEnv().getHero().getInv().ajouterItem(new ViandeDeMouton());
+            getHero().setEcu(getHero().getEcu() + getEcu());
         }
     }
 
         @Override
         public void spawner(){
-            if (!conditionApparation())
+            if (!peutSpawn())
                 return;
 
             double x = rdm.nextDouble() * getEnv().getWidth();
@@ -36,18 +34,12 @@ public class Adepte extends EnnemiTerrestre{
 
             Adepte nouvelAdepte = new Adepte(pv, vitesse, degats, range, getEnv(), hero, x, y,getCooldown());
             getEnv().ajouter(nouvelAdepte);
-            dernierSpawn = System.currentTimeMillis();
+            setDernierSpawn(System.currentTimeMillis());
         }
 
-        @Override
-        public boolean conditionApparation(){
-            if (!this.getEnv().getEtatJour().getValue()) {   //faire spawn la nuit
-                long maintenant = System.currentTimeMillis();
-                return (maintenant - dernierSpawn) > 90000 &&
-                        rdm.nextInt(100) < 30; // 30% de chance
-            }
-            else return false;
-        }
-
-
+    @Override
+    public boolean conditionApp() {
+        return !this.getEnv().getEtatJour().getValue();
     }
+
+}
