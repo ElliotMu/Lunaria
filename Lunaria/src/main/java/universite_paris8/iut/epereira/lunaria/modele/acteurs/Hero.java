@@ -3,6 +3,7 @@ package universite_paris8.iut.epereira.lunaria.modele.acteurs;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
+import javafx.beans.property.IntegerProperty;
 import javafx.collections.ObservableList;
 import javafx.util.Duration;
 import universite_paris8.iut.epereira.lunaria.modele.*;
@@ -32,7 +33,7 @@ public class Hero extends Acteur {
     private int quantiteItem;
 
     public Hero(Environement env) {
-        super(env);
+        super(100,10,env,100,300);
         actions = new ArrayList<>();
         inv = new Inventaire(27);
         remplirAction();
@@ -383,7 +384,7 @@ public class Hero extends Acteur {
         getInv().getListeditem().set(index, itemTemp);
     }
 
-    private void setQuantiteItemEtInv(IntegerProperty quantiteInv, int quantiteInvModif,int quantiteItemModif ) {
+    private void setQuantiteItemEtInv(IntegerProperty quantiteInv, int quantiteInvModif, int quantiteItemModif ) {
         quantiteInv.set(quantiteInvModif);
         setQuantiteItem(quantiteItemModif);
     }
