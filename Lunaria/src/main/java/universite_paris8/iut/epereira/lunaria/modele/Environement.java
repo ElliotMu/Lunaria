@@ -47,6 +47,8 @@ public class Environement {
         this.etatJour =new SimpleBooleanProperty(true);
         this.etatJour.set(true);
 
+        //poser de la terre dans l'inventaire pour tester les fonction de déplacement d'item dans l'inventaire
+        //cette ligne peut etre mise en commentaire si les teste sont concluant
         initTest();
     }
 
