@@ -2,15 +2,19 @@ package universite_paris8.iut.epereira.lunaria.modele.acteurs;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.collections.ObservableList;
 import javafx.util.Duration;
 import universite_paris8.iut.epereira.lunaria.modele.*;
+import universite_paris8.iut.epereira.lunaria.modele.acteurs.Ennemis.Ennemi;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Buisson;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Herbe;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Planche;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Terre;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Armes.EpeeEnBois;
+import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.Hache;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.HacheBois;
+import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.Pioche;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.PiocheBois;
 
 import java.util.ArrayList;
@@ -149,7 +153,8 @@ public class Hero extends Acteur {
 
     @Override
     public void loot() {
-
+        if(getPv() <= 0)
+            setEcu(0);
     }
 
     public boolean estDansRange(int tuileX, int tuileY) {
@@ -295,10 +300,6 @@ public class Hero extends Acteur {
         return range;
     }
 
-    public int getDegat() {
-        return degat;
-    }
-
     public int getFaim() {
         return faim;
     }
@@ -337,89 +338,96 @@ public class Hero extends Acteur {
     }
 
     public boolean sourisVide() {
-//        System.out.println("item dans souris: " + souris.toString());
-//        System.out.println("Quantite Souris:" + quantiteItem);
         return souris == null;
     }
 
 
     //click gauche echange l'item dans la souris avec l'item dans l'inventaire avec les quantite
     public void clickPrimaire(int index) {
-        Item itemTemp = getSouris();
+        Item itemSouris = getSouris();
         int quantiteTemp = getQuantiteItem();
-        System.out.println(itemTemp);
-        System.out.println(quantiteTemp);
-        //si on appuie sur une case non null avec un item dans la souris
-        if (getSouris() != null && getInv().getListeditem().get(index) != null) {
-            //si l'item dans la souris et l'item dans l'inventaire est le meme
-            if (getSouris().getId() == getInv().getListeditem().get(index).getId()) {
-                setSouris(null);
-                //si en ajoutant la quantite de la souris dans l'inventaire, possibilité de dépasser la taille max
-                if ((getInv().getQuantite()[index].getValue() + getQuantiteItem()) > (getInv().getListeditem().get(index).getStackMax()) ) {
 
-                    setQuantiteItem((getQuantiteItem() + getInv().getQuantite()[index].getValue()) - getInv().getListeditem().get(index).getStackMax());
-                    getInv().getQuantite()[index].set(getInv().getListeditem().get(index).getStackMax());
-                } else {
-                    getInv().getQuantite()[index].set(getInv().getQuantite()[index].getValue() + getQuantiteItem());
-                    setQuantiteItem(0);
-                }
+        Item item = getInv().getListeditem().get(index);
+
+        IntegerProperty quantiteInv = getInv().getQuantite()[index];
+        int quantiteIndex = quantiteInv.getValue();
+
+        //si on appuie sur une case non null avec un item dans la souris
+        if (itemSouris != null && item != null) {
+            int idSouris = getSouris().getId();
+            //si l'item dans la souris et l'item dans l'inventaire est le meme
+            if (idSouris == item.getId()) {
+                int maxStack = getInv().getListeditem().get(index).getStackMax();
+                stackerItemDansInv(quantiteIndex, maxStack, quantiteInv);
             }
         } else {
 
-            setQuantiteItem(getInv().getQuantite()[index].getValue());
-            setSouris(getInv().getListeditem().get(index));
-
-            getInv().getQuantite()[index].set(quantiteTemp);
-            getInv().getListeditem().set(index, itemTemp);
+            poserItemDansInv(index, quantiteIndex, item, quantiteInv, quantiteTemp, itemSouris);
         }
+    }
+
+    private void stackerItemDansInv(int quantiteIndex, int maxStack, IntegerProperty quantiteInv) {
+        setSouris(null);
+        //si en ajoutant la quantite de la souris dans l'inventaire, possibilité de dépasser la taille max
+        if (( quantiteIndex + getQuantiteItem()) > maxStack) {
+            setQuantiteItemEtInv(quantiteInv, maxStack,(getQuantiteItem() + quantiteIndex) - maxStack);
+        } else {
+            setQuantiteItemEtInv(quantiteInv, quantiteIndex + getQuantiteItem(), 0);
+        }
+    }
+
+    private void poserItemDansInv(int index, int quantiteIndex, Item item, IntegerProperty quantiteInv, int quantiteTemp, Item itemTemp) {
+        setQuantiteItem(quantiteIndex);
+        setSouris(item);
+        quantiteInv.set(quantiteTemp);
+        getInv().getListeditem().set(index, itemTemp);
+    }
+
+    private void setQuantiteItemEtInv(IntegerProperty quantiteInv, int quantiteInvModif,int quantiteItemModif ) {
+        quantiteInv.set(quantiteInvModif);
+        setQuantiteItem(quantiteItemModif);
     }
 
     //click droit avec la souris vide pour prendre la moitier des item dans l'invnetaire et le mettre dans la souris
     public void clickSecondaireVide(int index) {
-        int qt = getInv().getQuantite()[index].getValue();
+        IntegerProperty quantiteIndex = getInv().getQuantite()[index];
 
-        if (sourisVide() && getInv().getQuantite()[index].getValue() > 1 && getInv().getListeditem().get(index) != null) {
+        Item item = getInv().getListeditem().get(index);
 
-            setSouris(getInv().getListeditem().get(index));
-
-            setQuantiteItem((int) Math.floorDiv(qt, 2) + Math.floorMod(qt, 2));
-            getInv().getQuantite()[index].set(Math.floorDiv(qt, 2));
-        } else if (getInv().getQuantite()[index].getValue() == 1) {
+        if (sourisVide() && quantiteIndex.getValue() > 1 && item != null) {
+            setSouris(item);
+            setQuantiteItem((int) Math.floorDiv(quantiteIndex.getValue(), 2) + Math.floorMod(quantiteIndex.getValue(), 2));
+            quantiteIndex.set(Math.floorDiv(quantiteIndex.getValue(), 2));
+        } else if (quantiteIndex.getValue() == 1) {
             clickPrimaire(index);
         }
     }
 
-    //click droit avec la souris qui contient des item pose 1 item dans l'inventaire
-    public void clickSecondairePlein(int index) {
-//        System.out.println("entrer 1");
-//        System.out.println(hero.getSouris());
-//        System.out.println(hero.sourisVide());
-        if (!sourisVide()) {
-            if (getQuantiteItem() == 1) {
-                clickPrimaire(index);
-            }
-            //System.out.println("entrer 2");
-            if (getInv().getListeditem().get(index) == null) {
-                //System.out.println("entrer 3");
-                getInv().getListeditem().set(index, getSouris());
-                getInv().getQuantite()[index].setValue(1);
-                setQuantiteItem(getQuantiteItem() - 1);
-            } else {
-                //System.out.println("entrer 4");
-                if(getInv().getListeditem().get(index) != null){
-                    if (getInv().getListeditem().get(index).getId() == getSouris().getId()) {
-                        //System.out.println("entrer 5");
-                        getInv().getQuantite()[index].set(getInv().getQuantite()[index].getValue() + 1);
-                        setQuantiteItem(getQuantiteItem() - 1);
+        //click droit avec la souris qui contient des item pose 1 item dans l'inventaire
+        public void clickSecondairePlein(int index) {
+            ObservableList<Item> listItem = getInv().getListeditem();
+            IntegerProperty quantiteInv = getInv().getQuantite()[index];
+
+
+            if (!sourisVide()) {
+                if (getQuantiteItem() == 1) {
+                    clickPrimaire(index);
+                }
+                if (listItem.get(index) == null) {
+                    listItem.set(index, getSouris());
+                    quantiteInv.setValue(1);
+                    setQuantiteItem(getQuantiteItem() - 1);
+                } else {
+                    if(listItem.get(index) != null){
+                        if (listItem.get(index).getId() == getSouris().getId()) {
+                            quantiteInv.set(quantiteInv.getValue() + 1);
+                            setQuantiteItem(getQuantiteItem() - 1);
+                        }
                     }
                 }
-            }
-            if (getQuantiteItem() == 0) {
-                //System.out.println("entrer 6");
-                setSouris(null);
+                if (getQuantiteItem() == 0) {
+                    setSouris(null);
+                }
             }
         }
-    }
-
-
 }

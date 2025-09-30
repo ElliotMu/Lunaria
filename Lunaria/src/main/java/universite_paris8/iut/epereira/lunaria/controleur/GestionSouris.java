@@ -162,23 +162,4 @@ public class GestionSouris {
             System.out.println("Cet item ne peut pas être consommé !");
         }
     }
-
-    private void gererConsommation() {
-        Item itemEquipe = env.getHero().getInv().getItemEquipeSousFormeItem();
-
-        if (itemEquipe != null && itemEquipe instanceof Consommable) {
-            Consommable consommable = (Consommable) itemEquipe;
-            consommable.consommer(env.getHero());
-
-            int positionEquipe = env.getHero().getInv().getItemEquipe();
-            if (positionEquipe != -1) {
-                env.getHero().getInv().retirerItem(positionEquipe, 1);
-                System.out.println("Item consommé et retiré de l'inventaire !");
-            }
-
-            controleur.getGestionInventaire().mettreAJourAffichage();
-        } else if (itemEquipe != null) {
-            System.out.println("Cet item ne peut pas être consommé !");
-        }
-    }
 }

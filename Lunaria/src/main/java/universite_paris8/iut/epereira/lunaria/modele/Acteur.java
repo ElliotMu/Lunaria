@@ -16,22 +16,15 @@ public abstract class Acteur {
     private int pv;
     public static int compteur=1;
     private String id;
-
     private double posX, posY;
-
     protected SimpleIntegerProperty ecu;
-
     public DoubleProperty x;
     public DoubleProperty y;
-
     private Environement env;
-
     public double GRAVITE = 0.2;
-
     public boolean collision;
     public boolean auSol;
     public double SAUT = -5;
-
     public boolean attackOnCooldown = false;
     public int cooldownAttack;
 
@@ -54,24 +47,7 @@ public abstract class Acteur {
         collision = env.getTerrain().estEnCollision(this);
         auSol = env.getTerrain().estAuSol(this);
     }
-
-    // Main character
-    public Acteur(Environement env) {
-        ecu = new SimpleIntegerProperty(0);
-        this.env = env;
-        pv = 100;
-        this.vitesseX = 3;
-
-        this.posX = 900;
-        this.posY = 100;
-
-        this.x = new SimpleDoubleProperty(900);
-        this.y = new SimpleDoubleProperty(100);
-
-        id = "A"+0;
-        collision = env.getTerrain().estEnCollision(this);
-        auSol = env.getTerrain().estAuSol(this);
-    }
+    public abstract void loot();
     public abstract void deplacement();
     public abstract void agit();
     public void updateVisualPosition() {
@@ -116,7 +92,6 @@ public abstract class Acteur {
         }
         updateVisualPosition();
     }
-    public abstract void loot();
 
     public void estMort(){
         env.retirer(this);
@@ -179,13 +154,4 @@ public abstract class Acteur {
         return vitesseX;
     }
 
-    @Override
-    public String toString() {
-        return "Acteur{" +
-                ", pv=" + pv +
-                ", id='" + id + '\'' +
-                ", x=" + x +
-                ", y=" + y +
-                '}';
-    }
 }

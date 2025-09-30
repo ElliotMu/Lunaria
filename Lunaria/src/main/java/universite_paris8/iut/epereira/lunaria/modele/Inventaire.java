@@ -22,11 +22,6 @@ public class Inventaire {
         }
     }
 
-
-
-
-
-
     public int trouverPremiereCaseVide() {
         for (int i = 0; i < listeditem.size(); i++) {
             if (listeditem.get(i) == null)

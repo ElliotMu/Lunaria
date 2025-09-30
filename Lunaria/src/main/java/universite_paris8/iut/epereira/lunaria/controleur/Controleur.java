@@ -200,10 +200,8 @@ public class Controleur implements Initializable {
     //craft des différent items
     @FXML
     public void craftHacheBois(){
-        System.out.println("entrer dans hachebois");
         System.out.println(env.getHero().getSouris());
         if (env.getHero().getSouris() == null){
-            System.out.println("entrer dans hachebois if");
             env.getHero().setSouris(env.getListeCraft().get(0).crafting());
             env.getHero().setQuantiteItem(1);
         }
@@ -211,10 +209,7 @@ public class Controleur implements Initializable {
 
     @FXML
     public void craftPiocheBois(){
-        System.out.println("entrer dans pioche bois");
         if (env.getHero().getSouris() == null){
-
-            System.out.println("entrer dans pioche bois if");
             env.getHero().setSouris(env.getListeCraft().get(1).crafting());
             env.getHero().setQuantiteItem(1);
         }
@@ -222,10 +217,7 @@ public class Controleur implements Initializable {
 
     @FXML
     public void craftHachePierre(){
-        System.out.println("entrer dans hache pierre");
         if (env.getHero().getSouris() == null){
-
-            System.out.println("entrer dans hache pierre if");
             env.getHero().setSouris(env.getListeCraft().get(2).crafting());
             env.getHero().setQuantiteItem(1);
         }
@@ -233,10 +225,7 @@ public class Controleur implements Initializable {
 
     @FXML
     public void craftPiochePierre(){
-        System.out.println("entrer dans pioche pierre");
         if(env.getHero().getSouris() == null){
-
-            System.out.println("entrer dans pioche pierre if");
             env.getHero().setSouris(env.getListeCraft().get(3).crafting());
             env.getHero().setQuantiteItem(1);
         }
