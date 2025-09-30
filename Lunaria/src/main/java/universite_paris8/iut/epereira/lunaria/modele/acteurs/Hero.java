@@ -2,19 +2,15 @@ package universite_paris8.iut.epereira.lunaria.modele.acteurs;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.application.Platform;
 import javafx.collections.ObservableList;
 import javafx.util.Duration;
 import universite_paris8.iut.epereira.lunaria.modele.*;
-import universite_paris8.iut.epereira.lunaria.modele.acteurs.Ennemis.Ennemi;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Buisson;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Herbe;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Planche;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Terre;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Armes.EpeeEnBois;
-import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.Hache;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.HacheBois;
-import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.Pioche;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.PiocheBois;
 
 import java.util.ArrayList;
@@ -80,62 +76,65 @@ public class Hero extends Acteur {
         deplacement();
     }
 
+    public void action(ObservableList<Integer> terrain,int tuileX, int tuileY, double dernierePosX, double dernierePosY){
+        Item itemEquipe = inv.getItemEquipeSousFormeItem();
+        if (itemEquipe == null) {
+            return;
+        }
+        if (getEnv().verifCasser(tuileX,tuileY)) {
+            if(estDansRange(tuileX, tuileY)) {
+                casserBloc(terrain, tuileX, tuileY);
+            }
+        } else {
+            if (verifAttaque()){
+                    executerAttaque();
+            }
+        }
+    }
     public boolean peutAttaquer() {
         return !attackOnCooldown;
     }
 
     public boolean executerAttaque() {
         if (!peutAttaquer()) {
-            System.out.println("COOLDOWN");
             return false;
         }
-
         // Marquer le début du cooldown - L'attaque se lance toujours
         attackOnCooldown = true;
-
         // Logique d'attaque - vérifier s'il y a des ennemis touchés
+        toucherEnnemis();
+        // Démarrer le cooldown
+        demarrerCooldown();
+        // Retourne toujours true car l'attaque s'est lancée
+        return true;
+    }
+    public void toucherEnnemis(){
         boolean acteursATouches = false;
-        ArrayList<Acteur> acteursASupprimer = new ArrayList<>();
 
         for (Acteur acteur : getEnv().getActeurs()) {
             // AJOUT : Empêcher le héros de s'attaquer lui-même
             if (acteur == this) {
                 continue; // Passer au prochain acteur
             }
+            tuerEnnemi(acteur);
+        }
+        }
+    public void tuerEnnemi(Acteur acteur){
 
-            double distanceX = Math.abs(getPosX() - acteur.getPosX());
-            double distanceY = Math.abs(getPosY() - acteur.getPosY());
-            double distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+        double distanceX = Math.abs(getPosX() - acteur.getPosX());
+        double distanceY = Math.abs(getPosY() - acteur.getPosY());
+        double distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
 
-            if (distance <= range) {
-                acteur.setPv(acteur.getPv() - degat);
-                System.out.println("Ennemi touché ! Points de vie restants: " + acteur.getPv());
-                acteursATouches = true;
-
-                if (acteur.getPv() <= 0) {
-                    setEcu(ecu.get() + acteur.getEcu());
-                    System.out.println("Ennemi vaincu !");
-                    acteursASupprimer.add(acteur);
-                }
+        if (distance <= range) {
+            acteur.setPv(acteur.getPv() - degat);
+            if (acteur.getPv() <= 0) {
+                setEcu(ecu.get() + acteur.getEcu()); // a mettre dans les fonctions loot
+                acteur.estMort();
             }
         }
-
-        // Supprimer les ennemis morts
-        for (Acteur acteur : acteursASupprimer) {
-            acteur.estMort();
-        }
-
-        // Message si aucun ennemi touché
-        if (!acteursATouches) {
-            System.out.println("Attaque dans le vide !");
-        }
-
-        // Démarrer le cooldown
-        demarrerCooldown();
-
-        // Retourne toujours true car l'attaque s'est lancée
-        return true;
     }
+
+
 
     private void demarrerCooldown() {
         Timeline cooldownTimer = new Timeline(

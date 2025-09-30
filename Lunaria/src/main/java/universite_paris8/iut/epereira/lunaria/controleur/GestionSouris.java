@@ -117,28 +117,9 @@ public class GestionSouris {
         }
     }
 
-    private void gererClicGauche(ObservableList<Integer> terrain, int tuileX, int tuileY) { // faire plutot un appel a agir
-        System.out.println("Clic à : X = " + dernierePosX + " | Y = " + dernierePosY);
-        Item itemEquipe = env.getHero().getInv().getItemEquipeSousFormeItem();
-        if (itemEquipe == null) {
-            System.out.println("Aucun item équipé !");
-            env.getHero().getInv().afficherInventaire();
-            return;
-        }
-        if (env.verifCasser(tuileX,tuileY)) {
-            if(env.getHero().estDansRange(tuileX, tuileY)) {
-                env.getHero().casserBloc(terrain, tuileX, tuileY);
-            }
-        } else {
-            if (env.getHero().verifAttaque()){
-                boolean attaqueLancee = env.getHero().executerAttaque();
+    private void gererClicGauche(ObservableList<Integer> terrain, int tuileX, int tuileY) {
+        env.getHero().action(terrain, tuileX, tuileY, dernierePosX, dernierePosY);
 
-                if (attaqueLancee) {
-                    controleur.getV().jouerAnimationAttaque();
-                }
-            }
-        }
-        env.getHero().getInv().afficherInventaire(); //dans la console
     }
 
     private void gererClicDroit(ObservableList<Integer> terrain, int tuileX, int tuileY) {
