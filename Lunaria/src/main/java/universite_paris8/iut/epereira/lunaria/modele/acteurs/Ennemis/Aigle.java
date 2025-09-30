@@ -4,8 +4,6 @@ import universite_paris8.iut.epereira.lunaria.modele.Environement;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.ViandeDeMouton;
 
-import java.util.*;
-
 import static universite_paris8.iut.epereira.lunaria.modele.ConfigurationJeu.rdm;
 
 public class Aigle extends EnnemiVolant{
@@ -25,7 +23,7 @@ public class Aigle extends EnnemiVolant{
 
     @Override
     public void spawner() {
-        if (!conditionApparation())
+        if (!peutSpawn())
             return;
 
         double x = rdm.nextDouble() * getEnv().getWidth();
@@ -39,7 +37,7 @@ public class Aigle extends EnnemiVolant{
         setDernierSpawn(System.currentTimeMillis());
     }
     @Override
-    public boolean nocture() {
-        return false;
+    public boolean conditionApp() {
+        return this.getEnv().getEtatJour().getValue();
     }
 }

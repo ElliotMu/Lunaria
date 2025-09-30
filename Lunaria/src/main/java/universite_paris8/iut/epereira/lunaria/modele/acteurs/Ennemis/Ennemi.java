@@ -232,8 +232,8 @@ public abstract class Ennemi extends Acteur {
     }
 
 
-    public boolean conditionApparation(){
-        if (nocture()) {
+    public boolean peutSpawn(){
+        if (conditionApp()) {
             long maintenant = System.currentTimeMillis();
             return (maintenant - getDernierSpawn()) > 90000 &&
                     rdm.nextInt(100) < 30; // 30% de chance
@@ -241,7 +241,7 @@ public abstract class Ennemi extends Acteur {
             return false;
         }
     }
-    public abstract boolean nocture();
+    public abstract boolean conditionApp();
     public abstract void spawner();
 
     public long getDernierSpawn() {

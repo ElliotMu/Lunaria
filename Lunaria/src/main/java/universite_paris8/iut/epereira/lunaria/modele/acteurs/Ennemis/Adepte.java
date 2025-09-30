@@ -4,8 +4,6 @@ import universite_paris8.iut.epereira.lunaria.modele.Environement;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.ViandeDeMouton;
 
-import java.util.*;
-
 import static universite_paris8.iut.epereira.lunaria.modele.ConfigurationJeu.rdm;
 
 public class Adepte extends EnnemiTerrestre{
@@ -25,7 +23,7 @@ public class Adepte extends EnnemiTerrestre{
 
         @Override
         public void spawner(){
-            if (!conditionApparation())
+            if (!peutSpawn())
                 return;
 
             double x = rdm.nextDouble() * getEnv().getWidth();
@@ -40,8 +38,8 @@ public class Adepte extends EnnemiTerrestre{
         }
 
     @Override
-    public boolean nocture() {
-        return true;
+    public boolean conditionApp() {
+        return !this.getEnv().getEtatJour().getValue();
     }
 
 }
