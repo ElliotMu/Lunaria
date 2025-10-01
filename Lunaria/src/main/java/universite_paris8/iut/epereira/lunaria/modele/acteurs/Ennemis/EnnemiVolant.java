@@ -53,29 +53,38 @@ public void deplacementPatrouille() {
 
     if (distanceZone > getRayonPatrouille()) {
         // Retourner vers le centre
-        if (getPosX() < getZonePatrouilleX()) {
-            deplacerHorizontalement(vitesseX * 0.8); // Vitesse normale en patrouille
-        } else {
-            deplacerHorizontalement(-vitesseX * 0.8);
-        }
+        retournerCentre();
     } else {
         // Patrouiller dans la direction actuelle
+        patrouillerDirection();
+    }
+
+    // Oscillation verticale douce en patrouille
+    deplacementVerticalPatrouille();
+}
+
+    private void patrouillerDirection() {
+        deplacerHorizontalement( getDirectionPatrouille() ?
+                vitesseX*0.8:
+                -vitesseX*0.8);
+
         if (getDirectionPatrouille()) {
-            deplacerHorizontalement(vitesseX * 0.8);
             if (getPosX() >= getZonePatrouilleX() + getRayonPatrouille()) {
                 setDirectionPatrouille(false);
             }
         } else {
-            deplacerHorizontalement(-vitesseX * 0.8);
             if (getPosX() <= getZonePatrouilleX() - getRayonPatrouille()) {
                 setDirectionPatrouille(true);
             }
         }
     }
 
-    // Oscillation verticale douce en patrouille
-    deplacementVerticalPatrouille();
-}
+    private void retournerCentre() {
+        deplacerHorizontalement(getPosX() < getZonePatrouilleX()?
+                        vitesseX * 0.8: // Vitesse normale en patrouille
+                        -vitesseX * 0.8);
+    }
+
     private void deplacementVerticalPatrouille() {
         // Simple oscillation haut/bas
         if (getPosY() < altitudeCible - amplitudeVol) {
@@ -102,11 +111,9 @@ public void deplacementPatrouille() {
         // Déplacement horizontal vers le héros
         double distanceX = hero.getPosX() - getPosX();
         if (Math.abs(distanceX) > 5) { // Seuil de proximité
-            if (distanceX > 0) {
-                deplacerHorizontalement(vitesseX * 1.1); // Plus rapide en mode agressif
-            } else {
-                deplacerHorizontalement(-vitesseX * 1.1);
-            }
+            deplacerHorizontalement(distanceX>0?
+                    vitesseX * 1.1 :
+                    -vitesseX * 1.1 );
         }
 
         // Déplacement vertical vers le héros
@@ -114,20 +121,16 @@ public void deplacementPatrouille() {
         double vitesseVerticale = 2.5; //pour descendre plus vite
 
         if (Math.abs(distanceY) > 10) { // Seuil de proximité vertical
-            if (distanceY > 0) {
-                setYProperty(getPosY() + vitesseVerticale); // Descendre vers le héros
-            } else {
-                setYProperty(getPosY() - vitesseVerticale); // Monter vers le héros
-            }
+            setYProperty(distanceY>0 ?
+                    getPosY() + vitesseVerticale :  // Descendre vers le héros
+                    getPosY() - vitesseVerticale);  // Monter vers le héros
         }
     }
 
     public void deplacementSimple() {
-        if (getPosX() < hero.getPosX()) {
-            deplacerHorizontalement(vitesseX);
-        } else {
-            deplacerHorizontalement(-vitesseX);
-        }
+        deplacerHorizontalement(getPosX() < hero.getPosX()?
+                        vitesseX:
+                        -vitesseX);
     }
 
     @Override
