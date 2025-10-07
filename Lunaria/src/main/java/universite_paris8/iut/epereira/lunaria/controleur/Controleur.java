@@ -98,32 +98,7 @@ public class Controleur implements Initializable {
         tilePaneCraft.toFront();
 
         LoadImage imgLoad = new LoadImage();
-        ImageView img1,img2,img3,img4;
-
-        img1 = new ImageView(imgLoad.selectImage(env.getListeCraft().get(0).getResultat()));
-        img2 = new ImageView(imgLoad.selectImage(env.getListeCraft().get(1).getResultat()));
-        img3 = new ImageView(imgLoad.selectImage(env.getListeCraft().get(2).getResultat()));
-        img4 = new ImageView(imgLoad.selectImage(env.getListeCraft().get(3).getResultat()));
-
-        img1.setOnMouseClicked(event -> craftHacheBois());
-        img2.setOnMouseClicked(event -> craftPiocheBois());
-        img3.setOnMouseClicked(event -> craftHachePierre());
-        img4.setOnMouseClicked(event -> craftPiochePierre());
-
-        img1.setFitHeight(48);
-        img2.setFitHeight(48);
-        img3.setFitHeight(48);
-        img4.setFitHeight(48);
-
-        img1.setFitWidth(48);
-        img2.setFitWidth(48);
-        img3.setFitWidth(48);
-        img4.setFitWidth(48);
-
-        vbox1.getChildren().add(img1);
-        vbox2.getChildren().add(img2);
-        vbox3.getChildren().add(img3);
-        vbox4.getChildren().add(img4);
+        initImgCraft(imgLoad);
 
         // Récupération du terrain
         Terrain terrain = env.getTerrain();
@@ -155,11 +130,7 @@ public class Controleur implements Initializable {
         env.getEtatJour().addListener((e-> vueEnvironnement.setBackground()));
 
         //initialisation du gestionaire de la map
-        gestionMap = new VueTerrain(env, this);
-        gestionTouches = new GestionTouches(env, this);
-        gestionSouris = new GestionSouris(env, this);
-        gestionInventaire = new GestionInventaire(hero,true,hero.getInv(),tilePaneInventaire,this);
-        gestionBoucle = new GestionBoucle(env, this);
+        initGestionMap(hero);
 
         // 6. Éléments d'interface
         barreDuHero = new BarresStatut(env.getHero().getPv(), 200, 200, 20);
@@ -174,6 +145,43 @@ public class Controleur implements Initializable {
             tabJeu.requestFocus();
             gestionBoucle.demarrer();
         });
+    }
+
+    private void initGestionMap(Hero hero) {
+        gestionMap = new VueTerrain(env, this);
+        gestionTouches = new GestionTouches(env, this);
+        gestionSouris = new GestionSouris(env, this);
+        gestionInventaire = new GestionInventaire(hero,true, hero.getInv(),tilePaneInventaire,this);
+        gestionBoucle = new GestionBoucle(env, this);
+    }
+
+    private void initImgCraft(LoadImage imgLoad) {
+        ImageView img1,img2,img3,img4;
+
+        img1 = new ImageView(imgLoad.selectImage(env.getListeCraft().get(0).getResultat()));
+        img2 = new ImageView(imgLoad.selectImage(env.getListeCraft().get(1).getResultat()));
+        img3 = new ImageView(imgLoad.selectImage(env.getListeCraft().get(2).getResultat()));
+        img4 = new ImageView(imgLoad.selectImage(env.getListeCraft().get(3).getResultat()));
+
+        img1.setOnMouseClicked(event -> craftHacheBois());
+        img2.setOnMouseClicked(event -> craftPiocheBois());
+        img3.setOnMouseClicked(event -> craftHachePierre());
+        img4.setOnMouseClicked(event -> craftPiochePierre());
+
+        img1.setFitHeight(48);
+        img2.setFitHeight(48);
+        img3.setFitHeight(48);
+        img4.setFitHeight(48);
+
+        img1.setFitWidth(48);
+        img2.setFitWidth(48);
+        img3.setFitWidth(48);
+        img4.setFitWidth(48);
+
+        vbox1.getChildren().add(img1);
+        vbox2.getChildren().add(img2);
+        vbox3.getChildren().add(img3);
+        vbox4.getChildren().add(img4);
     }
 
     private void initialiserAudio() {
