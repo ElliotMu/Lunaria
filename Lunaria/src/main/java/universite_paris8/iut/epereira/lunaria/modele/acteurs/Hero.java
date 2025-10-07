@@ -427,22 +427,26 @@ public class Hero extends Acteur {
             if (getQuantiteItem() == 1) {
                 clickPrimaire(index);
             }
-            if (listItem.get(index) == null) {
-                listItem.set(index, getSouris());
-                quantiteInv.setValue(1);
-                setQuantiteItem(getQuantiteItem() - 1);
-            } else {
-                if (listItem.get(index) != null) {
-                    boolean memeItem = listItem.get(index).getId() == getSouris().getId();
-                    if (memeItem) {
-                        quantiteInv.set(quantiteInv.getValue() + 1);
-                        setQuantiteItem(getQuantiteItem() - 1);
-                    }
+            plusd1item(index, listItem, quantiteInv);
+        }
+    }
+
+    private void plusd1item(int index, ObservableList<Item> listItem, IntegerProperty quantiteInv) {
+        if (listItem.get(index) == null) {
+            listItem.set(index, getSouris());
+            quantiteInv.setValue(1);
+            setQuantiteItem(getQuantiteItem() - 1);
+        } else {
+            if (listItem.get(index) != null) {
+                boolean memeItem = listItem.get(index).getId() == getSouris().getId();
+                if (memeItem) {
+                    quantiteInv.set(quantiteInv.getValue() + 1);
+                    setQuantiteItem(getQuantiteItem() - 1);
                 }
             }
-            if (getQuantiteItem() == 0) {
-                setSouris(null);
-            }
+        }
+        if (getQuantiteItem() == 0) {
+            setSouris(null);
         }
     }
 }
