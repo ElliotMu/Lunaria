@@ -123,43 +123,10 @@ public class GestionSouris {
     }
 
     private void gererClicDroit(ObservableList<Integer> terrain, int tuileX, int tuileY) {
-        System.out.println("Clic droit à : X = " + dernierePosX + " | Y = " + dernierePosY);
-
-        Item itemEquipe = env.getHero().getInv().getItemEquipeSousFormeItem();
-
-        if (itemEquipe == null) {
-            System.out.println("Aucun item équipé !");
-            return;
-        }
-
-        // Logique pour placer des blocs
-        if (env.getTerrain().getTableau().get(env.getTerrain().getPos(tuileX, tuileY)) == 0) {
-            if (env.getHero().estDansRange(tuileX, tuileY)) {
-                int typeBloc = env.getTerrain().getTableau().get(env.getTerrain().getPos(tuileX, tuileY));
-
-                if (itemEquipe.peutEtrePlaceSur(typeBloc)) {
-                    env.getHero().placerBloc(tuileX, tuileY);
-                    controleur.getGestionInventaire().mettreAJourAffichage();
-                    return;
-                }
-            }
-        }
-
-        // Logique pour consommer les items
-        if (itemEquipe instanceof Consommable) {
-            Consommable consommable = (Consommable) itemEquipe;
-            consommable.consommer(env.getHero());
-
-            // Retirer l'item de l'inventaire
-            int positionEquipe = env.getHero().getInv().getItemEquipe();
-            if (positionEquipe != -1) {
-                env.getHero().getInv().retirerItem(positionEquipe, 1);
-                System.out.println("Item consommé et retiré de l'inventaire !");
-            }
-
+        Item itemEquipe=env.getHero().getInv().getItemEquipeSousFormeItem();
+        if(env.placerBloc(tuileX,tuileY, itemEquipe))
             controleur.getGestionInventaire().mettreAJourAffichage();
-        } else {
-            System.out.println("Cet item ne peut pas être consommé !");
-        }
+        if(env.getHero().consommerItem(itemEquipe))
+            controleur.getGestionInventaire().mettreAJourAffichage();
     }
 }

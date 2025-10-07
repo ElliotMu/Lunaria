@@ -187,4 +187,20 @@ public class Environement {
         hero.getInv().getQuantite()[19].set(10);
     }
 
+    public boolean placerBloc(int tuileX, int tuileY,Item itemEquipe) {
+        if (itemEquipe != null)
+            if (terrain.getTableau().get(terrain.getPos(tuileX, tuileY)) == 0) {
+                if (hero.estDansRange(tuileX, tuileY)) {
+                    int typeBloc = terrain.getTableau().get(terrain.getPos(tuileX, tuileY));
+
+                    if (hero.getInv().getItemEquipeSousFormeItem().peutEtrePlaceSur(typeBloc)) {
+                        hero.placerBloc(tuileX, tuileY);
+                        return true;
+                    }
+                }
+            }
+        return false;
+    }
+
+
 }
