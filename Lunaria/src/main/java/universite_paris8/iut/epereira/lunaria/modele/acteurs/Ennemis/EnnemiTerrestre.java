@@ -48,6 +48,15 @@ public abstract class EnnemiTerrestre extends Ennemi {
         // Patrouiller autour du point central
         double distanceZone = Math.abs(getPosX() - getZonePatrouilleX());
 
+        gererDeplacementPatrouille(distanceZone);
+
+        // Sauter parfois pendant la patrouille
+        if (auSol && rdm.nextInt(300) <= 1) {
+            vitesseY = SAUT;
+        }
+    }
+
+    private void gererDeplacementPatrouille(double distanceZone) {
         if (distanceZone > getRayonPatrouille()) {
             // Retourner vers le centre
             if (getPosX() < getZonePatrouilleX()) {
@@ -68,11 +77,6 @@ public abstract class EnnemiTerrestre extends Ennemi {
                     setDirectionPatrouille(true);// Sinon, il patrouille dans la direction actuelle, et inversera la direction s’il atteint le bord de la zone
                 }
             }
-        }
-
-        // Sauter parfois pendant la patrouille
-        if (auSol && rdm.nextInt(300) <= 1) {
-            vitesseY = SAUT;
         }
     }
 
@@ -136,13 +140,9 @@ public abstract class EnnemiTerrestre extends Ennemi {
         if (prochainPoint.y < currentTileY) {
             return true;
         }
-        int direction;
-
         // Vérifier s'il y a un obstacle devant nous qui nécessite un saut
-        if (getPosX() < prochainPoint.x * ConfigurationJeu.TAILLE_TUILE)
-             direction = 1;
-        else
-             direction = -1;
+        int direction = getPosX() < prochainPoint.x * ConfigurationJeu.TAILLE_TUILE? 1 : -1;
+
         int nextX = (int) (getPosX() / ConfigurationJeu.TAILLE_TUILE) + direction;
 
         // Si il y a un mur devant et qu'on est au sol, sauter
@@ -173,28 +173,32 @@ public abstract class EnnemiTerrestre extends Ennemi {
             int[] directions = {-1, 1};
 
             for (int dir : directions) {
-                int newX = current.x + dir;
-
-                // Vérifier les limites
-                if (newX < 0 || newX >= getEnv().getTerrain().getTableau().size()){
-                    continue;
-                }
-
-                // Trouver le sol à cette position X
-                int solY = trouverSolY(newX);
-
-                // Si on peut atteindre cette position (vérifier que le saut ou la chute est possible (max 3 blocs))
-                int diffY = Math.abs(solY - current.y);
-                if (diffY <= 3) { // Peut sauter/tomber de maximum 3 blocs
-                    Point next = new Point(newX, solY);
-
-                    if (!visited.contains(next)) {
-                        visited.add(next);
-                        parent.put(next, current); // Pour reconstituer le chemin plus tard
-                        queue.offer(next); // Ajouter à explorer
-                    }
-                }
+                mouvementDisponible(current, queue, visited, parent, dir);
             }
+    }
+
+    private void mouvementDisponible(Point current, Queue<Point> queue, Set<Point> visited, Map<Point, Point> parent, int dir) {
+        int newX = current.x + dir;
+
+        // Vérifier les limites
+        if (newX < 0 || newX >= getEnv().getTerrain().getTableau().size()){
+            return;
+        }
+
+        // Trouver le sol à cette position X
+        int solY = trouverSolY(newX);
+
+        // Si on peut atteindre cette position (vérifier que le saut ou la chute est possible (max 3 blocs))
+        int diffY = Math.abs(solY - current.y);
+        if (diffY <= 3) { // Peut sauter/tomber de maximum 3 blocs
+            Point next = new Point(newX, solY);
+
+            if (!visited.contains(next)) {
+                visited.add(next);
+                parent.put(next, current); // Pour reconstituer le chemin plus tard
+                queue.offer(next); // Ajouter à explorer
+            }
+        }
     }
 
 }

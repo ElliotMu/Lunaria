@@ -417,33 +417,32 @@ public class Hero extends Acteur {
         }
     }
 
-        //click droit avec la souris qui contient des item pose 1 item dans l'inventaire
-        public void clickSecondairePlein(int index) {
-            ObservableList<Item> listItem = getInv().getListeditem();
-            IntegerProperty quantiteInv = getInv().getQuantite()[index];
+    //click droit avec la souris qui contient des item pose 1 item dans l'inventaire
+    public void clickSecondairePlein(int index) {
+        ObservableList<Item> listItem = getInv().getListeditem();
+        IntegerProperty quantiteInv = getInv().getQuantite()[index];
 
 
-            if (!sourisVide()) {
-                if (getQuantiteItem() == 1) {
-                    clickPrimaire(index);
-                }
-                if (listItem.get(index) == null) {
-                    listItem.set(index, getSouris());
-                    quantiteInv.setValue(1);
-                    setQuantiteItem(getQuantiteItem() - 1);
-                } else {
-                    if(listItem.get(index) != null){
-                        if (listItem.get(index).getId() == getSouris().getId()) {
-                            quantiteInv.set(quantiteInv.getValue() + 1);
-                            setQuantiteItem(getQuantiteItem() - 1);
-                        }
+        if (!sourisVide()) {
+            if (getQuantiteItem() == 1) {
+                clickPrimaire(index);
+            }
+            if (listItem.get(index) == null) {
+                listItem.set(index, getSouris());
+                quantiteInv.setValue(1);
+                setQuantiteItem(getQuantiteItem() - 1);
+            } else {
+                if (listItem.get(index) != null) {
+                    boolean memeItem = listItem.get(index).getId() == getSouris().getId();
+                    if (memeItem) {
+                        quantiteInv.set(quantiteInv.getValue() + 1);
+                        setQuantiteItem(getQuantiteItem() - 1);
                     }
                 }
-                if (getQuantiteItem() == 0) {
-                    setSouris(null);
-                }
+            }
+            if (getQuantiteItem() == 0) {
+                setSouris(null);
             }
         }
-
-
+    }
 }

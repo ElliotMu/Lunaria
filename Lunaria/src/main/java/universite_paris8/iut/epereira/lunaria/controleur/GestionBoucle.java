@@ -38,12 +38,7 @@ public class GestionBoucle {
     }
     public void miseAJourJeu() {
         List<Acteur> acteursASupprimer = env.getActeursASupprimer();
-        for (Acteur acteur : acteursASupprimer) {
-            VueActeur vueActeur = controleur.getVueActeur(acteur);
-            if (vueActeur != null) {
-                vueActeur.supprimerActeurVue(acteur);
-            }
-        }
+        supprimerActeruMort(acteursASupprimer);
 
         env.supprimerActeursMarques();
         env.update();
@@ -83,6 +78,15 @@ public class GestionBoucle {
             compteurFrames = 0; // Reset du compteur
         }
 
+    }
+
+    private void supprimerActeruMort(List<Acteur> acteursASupprimer) {
+        for (Acteur acteur : acteursASupprimer) {
+            VueActeur vueActeur = controleur.getVueActeur(acteur);
+            if (vueActeur != null) {
+                vueActeur.supprimerActeurVue(acteur);
+            }
+        }
     }
 
     // Démarrage

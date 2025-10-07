@@ -167,6 +167,10 @@ public abstract class Ennemi extends Acteur {
             return;
         }
 
+        changerMode(distanceHero, maintenant);
+    }
+
+    private void changerMode(double distanceHero, long maintenant) {
         switch (mode) {
             case MODE_AGGRESSIF:
                 // Retourner en patrouille si le héros est trop loin

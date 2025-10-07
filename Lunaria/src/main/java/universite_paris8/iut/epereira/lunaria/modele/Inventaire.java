@@ -12,7 +12,6 @@ public class Inventaire {
 
     public Inventaire(int taille) {
         this.taille = taille;
-        //listeditem = new Item[taille];
         listeditem = FXCollections.observableArrayList();
         quantite = new SimpleIntegerProperty[taille];
         for(int i = 0; i < taille;i++){
@@ -39,11 +38,9 @@ public class Inventaire {
         for (int i = 0; i < listeditem.size(); i++) {
             if (listeditem.get(i) != null && listeditem.get(i).getId()==(item.getId()) &&
                     quantite[i].getValue() < item.getStackMax()) {
-                //System.out.println("i");
                 return i;
             }
         }
-        //System.out.println("-1");
         //-1 si l'item n'est pas dans l'inventaire
         return -1;
     }
@@ -56,11 +53,9 @@ public class Inventaire {
             if (item.isEstStackable()) {
                 int caseItem = trouverCaseItem(item);
                 if (caseItem != -1) { //Si l'item est présent dans l'inv
-                    //System.out.println("entré ici");
                     this.quantite[caseItem].set(this.quantite[caseItem].getValue() + quantite);
                 } else {
                     int caseLibre = trouverPremiereCaseVide();
-                    //System.out.println("ne pas entrer ici svp");
                     if (caseLibre != -1) {
                         listeditem.set(caseLibre,item);
                         this.quantite[caseLibre].setValue(quantite);
@@ -119,7 +114,7 @@ public class Inventaire {
 
     public int getItemEquipe() {
         for (int i = 0; i < listeditem.size(); i++) {
-            if (this.listeditem.get(i) != null && this.listeditem.get(i).estEquipe()) {
+            if (listeditem.get(i) != null && listeditem.get(i).estEquipe()) {
                 return i;
             }
         }
@@ -127,8 +122,8 @@ public class Inventaire {
     }
     public Item getItemEquipeSousFormeItem(){
         for (int i = 0; i < listeditem.size(); i++) {
-            if (this.listeditem.get(i) != null && this.listeditem.get(i).estEquipe()) {
-                return this.listeditem.get(i);
+            if (listeditem.get(i) != null && listeditem.get(i).estEquipe()) {
+                return listeditem.get(i);
             }
         }return null;
     }
@@ -163,7 +158,9 @@ public class Inventaire {
         }
         return total;
     }
-    public void afficherInventaire() {
+
+    //afficher dans la console les objets dans l'inventaire
+    /*public void afficherInventaire() {
         System.out.println("╔══════════════════════════════════════════════╗");
         System.out.println("║                 INVENTAIRE                   ║");
         System.out.println("╠══════════════════════════════════════════════╣");
@@ -199,5 +196,5 @@ public class Inventaire {
         // Affichage des statistiques
         System.out.println("╠══════════════════════════════════════════════╣");
         System.out.println("╚══════════════════════════════════════════════╝");
-    }
+    }*/
 }

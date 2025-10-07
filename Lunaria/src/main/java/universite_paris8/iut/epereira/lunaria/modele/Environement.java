@@ -40,19 +40,36 @@ public class Environement {
         pnjs = new ArrayList<>();
         acteurs = new ArrayList<>();
         listeCraft = new ArrayList<>();
+
+        initListeCraft();
+        InitActeurs();
+        initEnnemieASpawner();
+
+        this.etatJour =new SimpleBooleanProperty(true);
+        this.etatJour.set(true);
+
+        //poser de la terre dans l'inventaire pour tester les fonction de déplacement d'item dans l'inventaire
+        //cette ligne peut etre mise en commentaire si les teste sont concluant
+        initTest();
+    }
+
+    private void initEnnemieASpawner() {
+        EnnemiASpawner.add( new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
+        EnnemiASpawner.add(new Aigle(1, 1, 1, 50, this, hero, 0, 0,5));
+        EnnemiASpawner.add(new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
+    }
+
+    private void initListeCraft() {
         listeCraft.add(new CraftHacheBois(this));
         listeCraft.add(new CraftPiocheBois(this));
         listeCraft.add(new CraftHachePierre(this));
         listeCraft.add(new CraftPiochePierre(this));
+    }
+
+    private void InitActeurs() {
         acteurs.add(new Mouton(20, 1, this, 500, 400));
         acteurs.add(new Aleksa(100, 1, this, 800, 400));
         acteurs.add(hero);
-        EnnemiASpawner.add( new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
-        EnnemiASpawner.add(new Aigle(1, 1, 1, 50, this, hero, 0, 0,5));
-        this.etatJour =new SimpleBooleanProperty(true);
-        initTest();
-        EnnemiASpawner.add(new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
-        this.etatJour.set(true);
     }
     public Environement getInstanceof(){
         if (uniqueInstance == null)
