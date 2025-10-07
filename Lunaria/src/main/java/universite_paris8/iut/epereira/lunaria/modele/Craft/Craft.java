@@ -117,3 +117,4 @@ public abstract class Craft {
     }
 
 }
+
