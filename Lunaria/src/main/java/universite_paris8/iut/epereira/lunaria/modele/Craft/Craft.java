@@ -9,18 +9,17 @@ import javafx.scene.layout.HBox;
 import universite_paris8.iut.epereira.lunaria.modele.Environement;
 import universite_paris8.iut.epereira.lunaria.modele.Inventaire;
 import universite_paris8.iut.epereira.lunaria.modele.Item;
+import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 
 import java.util.ArrayList;
 
 public abstract class Craft {
 
-    private Environement env;
     private ArrayList<Item> recette;
     private ArrayList<Integer> quantite;
     private Item resultat;
 
-    public Craft(Environement env, Item resultat) {
-        this.env = env;
+    public Craft( Item resultat) {
         this.resultat = resultat;
         recette = new ArrayList<>();
         quantite = new ArrayList<>();
@@ -48,7 +47,7 @@ public abstract class Craft {
 
     private boolean ingredientNessecaire(int j, boolean craftable) {
         int quantiteNecessaire = quantite.get(j);
-        Inventaire invHero = env.getHero().getInv();
+        Inventaire invHero = Hero.getInstance().getInv();
         for(int i = 0; i < invHero.getTaille(); i++){
             Item item = invHero.getListeditem().get(i);
             if(item != null){
@@ -80,7 +79,7 @@ public abstract class Craft {
     private void crafterItem(int j) {
         int quantiteAPrendre = quantite.get(j);
         //parcours de la liste d item dans l inventaire
-        Inventaire inventaireHero = env.getHero().getInv();
+        Inventaire inventaireHero = Hero.getInstance().getInv();
         for (int i = 0; i < inventaireHero.getTaille() && quantiteAPrendre > 0; i++){
             if(inventaireHero.getListeditem().get(i) != null){
                 quantiteAPrendre = enleverQuantiteDansInv(j, inventaireHero, i, quantiteAPrendre);

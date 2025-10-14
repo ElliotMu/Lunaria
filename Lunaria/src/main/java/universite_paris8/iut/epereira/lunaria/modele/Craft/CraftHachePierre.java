@@ -9,8 +9,8 @@ import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.Ha
 public class CraftHachePierre extends Craft{
 
 
-    public CraftHachePierre(Environement env) {
-        super(env, new HachePierre());
+    public CraftHachePierre() {
+        super( new HachePierre());
         super.addItem(new Planche(),10);
         super.addItem(new Pierre(), 30);
     }

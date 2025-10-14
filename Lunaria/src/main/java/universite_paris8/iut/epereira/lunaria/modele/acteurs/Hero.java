@@ -2,26 +2,23 @@ package universite_paris8.iut.epereira.lunaria.modele.acteurs;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.application.Platform;
 import javafx.beans.property.IntegerProperty;
 import javafx.collections.ObservableList;
 import javafx.util.Duration;
 import universite_paris8.iut.epereira.lunaria.modele.*;
-import universite_paris8.iut.epereira.lunaria.modele.acteurs.Ennemis.Ennemi;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Buisson;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Herbe;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Planche;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Terre;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Armes.EpeeEnBois;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Interfaces.Consommable;
-import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.Hache;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.HacheBois;
-import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.Pioche;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.PiocheBois;
 
 import java.util.ArrayList;
 
 public class Hero extends Acteur {
+    static private Hero uniqueInstance = null;
     private Inventaire inv;
     private ArrayList<Boolean> actions;
     private boolean haut = false, bas = false, droite = false, gauche = false, inventaire = false, pause = false, attaque = false, interraction = false;
@@ -33,8 +30,8 @@ public class Hero extends Acteur {
     private Item souris;
     private int quantiteItem;
 
-    public Hero(Environement env) {
-        super(100,10,env,100,300);
+    private Hero() {
+        super(100,10,100,300);
         actions = new ArrayList<>();
         inv = new Inventaire(27);
         remplirAction();
@@ -43,6 +40,12 @@ public class Hero extends Acteur {
         souris = null;
         quantiteItem = 0;
         faim = 200;
+    }
+
+    public static Hero getInstance() {
+        if(uniqueInstance==null)    
+            uniqueInstance= new Hero();
+        return uniqueInstance;
     }
 
     public void remplirAction() {
@@ -87,7 +90,7 @@ public class Hero extends Acteur {
         if (itemEquipe == null) {
             return;
         }
-        if (getEnv().verifCasser(tuileX,tuileY)) {
+        if (Environement.getInstanceof().verifCasser(tuileX,tuileY)) {
             if(estDansRange(tuileX, tuileY)) {
                 casserBloc(terrain, tuileX, tuileY);
             }
@@ -117,7 +120,7 @@ public class Hero extends Acteur {
     public void toucherEnnemis(){
         boolean acteursATouches = false;
 
-        for (Acteur acteur : getEnv().getActeurs()) {
+        for (Acteur acteur : Environement.getInstanceof().getActeurs()) {
             // AJOUT : Empêcher le héros de s'attaquer lui-même
             if (acteur == this) {
                 continue; // Passer au prochain acteur
@@ -176,24 +179,28 @@ public class Hero extends Acteur {
         // Casser le tronc
         for (int i = 0; i < nbreBuches; i++) {
             getInv().ajouterItem(planche, 1);
-            getEnv().getTerrain().changerTuile(0, x, y - i); // 0 = vide
+            Terrain.getInstance().changerTuile(0, x, y - i); // 0 = vide
             System.out.println("+1 " + planche.getNom());
         }
 
         // Supprimer les feuilles
         int topY = y - nbreBuches;
-        if (topY >= 0 && topY < getEnv().getTerrain().getHeight()) {
+        if (topY >= 0 && topY < Terrain.getInstance().getHeight()) {
             // Sommet
-            getEnv().getTerrain().changerTuile(0, x, topY);
-            if (x > 0) getEnv().getTerrain().changerTuile(0, x - 1, topY);
-            if (x < getEnv().getTerrain().getWidth() - 1) getEnv().getTerrain().changerTuile(0, x + 1, topY);
+            Terrain.getInstance().changerTuile(0, x, topY);
+            if (x > 0) Terrain.getInstance().changerTuile(0, x - 1, topY);
+            if (x < Terrain.getInstance().getWidth() - 1) Terrain.getInstance().changerTuile(0, x + 1, topY);
 
             // Couche du milieu
-            if (topY + 1 < getEnv().getTerrain().getHeight()) {
-                if (x > 0) getEnv().getTerrain().changerTuile(0, x - 1, topY + 1);
-                if (x < getEnv().getTerrain().getWidth() - 1) getEnv().getTerrain().changerTuile(0, x + 1, topY + 1);
-                if (x > 1) getEnv().getTerrain().changerTuile(0, x - 2, topY + 1);
-                if (x < getEnv().getTerrain().getWidth() - 2) getEnv().getTerrain().changerTuile(0, x + 2, topY + 1);
+            if (topY + 1 < Terrain.getInstance().getHeight()) {
+
+                if (x > 0) Terrain.getInstance().changerTuile(0, x - 1, topY + 1);
+
+                if (x < Terrain.getInstance().getWidth() - 1) Terrain.getInstance().changerTuile(0, x + 1, topY + 1);
+
+                if (x > 1) Terrain.getInstance().changerTuile(0, x - 2, topY + 1);
+
+                if (x < Terrain.getInstance().getWidth() - 2) Terrain.getInstance().changerTuile(0, x + 2, topY + 1);
             }
         }
     }
@@ -201,7 +208,7 @@ public class Hero extends Acteur {
 
     public void casserBloc(ObservableList<Integer> terrain, int tuileX, int tuileY) {
         // Récupérer le type de bloc une seule fois
-        int typeBloc = getEnv().getTerrain().getTableau().get(getEnv().getTerrain().getPos(tuileX, tuileY));
+        int typeBloc = Terrain.getInstance().getTableau().get(Terrain.getInstance().getPos(tuileX, tuileY));
 
         // Vérifier que l'outil peut casser ce bloc (sécurité)
         Item outilEquipe = getInv().getItemEquipeSousFormeItem();
@@ -212,7 +219,7 @@ public class Hero extends Acteur {
 
         // Traitement spécial pour les arbres (bloc 5)
         if (typeBloc == 5) {
-            casserArbre(getEnv().getTerrain().compterArbreAuDessus(tuileX, tuileY), tuileX, tuileY);
+            casserArbre(Terrain.getInstance().compterArbreAuDessus(tuileX, tuileY), tuileX, tuileY);
         } else {
             // Traitement normal pour les autres blocs
             casserBlocNormal(typeBloc, tuileX, tuileY);
@@ -233,28 +240,27 @@ public class Hero extends Acteur {
         getInv().ajouterItem(itemRecolte, 1);
 
         // Supprimer la tuile du terrain
-        getEnv().getTerrain().changerTuile(0, tuileX, tuileY);
+        Terrain.getInstance().changerTuile(0, tuileX, tuileY);
 
         // Messages informatifs
-        System.out.println("+1 " + itemRecolte.getNom());
+
         int totalItem = getInv().compterItem(itemRecolte.getNom());
-        System.out.println("Total " + itemRecolte.getNom() + " : " + totalItem);
+
     }
     public void placerBloc(int tuileX, int tuileY) {
-        if (getEnv().estPositionOccupeeParActeur(tuileX, tuileY)) {
+        if (Environement.getInstanceof().estPositionOccupeeParActeur(tuileX, tuileY)) {
             System.out.println("Impossible de placer un bloc sur un acteur !");
         } else {
             int positionEquipe = getInv().getItemEquipe();
 
             if (positionEquipe != -1) {
                 Item item = getInv().getListeditem().get(positionEquipe);
-                int typeBloc = getEnv().getTerrain().getTableau().get(getEnv().getTerrain().getPos(tuileX, tuileY));
+                int typeBloc = Terrain.getInstance().getTableau().get(Terrain.getInstance().getPos(tuileX, tuileY));
 
                 // Vérification que l'item existe et peut être placé
                 if (item != null && item.peutEtrePlaceSur(typeBloc)) { // ✅ Correction ici
                     // Placer le bloc sur le terrain
-                    getEnv().getTerrain().changerTuile(item.getId(), tuileX, tuileY);
-                    // controleur.getGestionMap().chargerTiles(env.getTerrain());
+                    Terrain.getInstance().changerTuile(item.getId(), tuileX, tuileY);
 
                     // Retirer un item de l'inventaire
                     getInv().retirerItem(positionEquipe, 1);
@@ -266,7 +272,7 @@ public class Hero extends Acteur {
     public boolean consommerItem(Item itemEquipe) {
         if (itemEquipe instanceof Consommable) {
             Consommable consommable = (Consommable) itemEquipe;
-            consommable.consommer(this);
+            consommable.consommer();
             // Retirer l'item de l'inventaire
             int positionEquipe = inv.getItemEquipe();
             return true;

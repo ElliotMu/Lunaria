@@ -9,7 +9,6 @@ public class CameraJeu {
     private final Pane conteneurMonde;
     private final GridPane terrainGrid;
     private final Pane conteneurJeu;
-    private final Hero hero;
 
     // Taille de la carte totale
     private final double LARGEUR_CARTE_TOTALE;
@@ -23,10 +22,9 @@ public class CameraJeu {
     private double cameraX = 0;
     private double cameraY = 0;
 
-    public CameraJeu(GridPane terrainGrid, Pane conteneurJeu, Hero hero, double largeurCarte, double hauteurCarte) {
+    public CameraJeu(GridPane terrainGrid, Pane conteneurJeu, double largeurCarte, double hauteurCarte) {
         this.terrainGrid = terrainGrid;
         this.conteneurJeu = conteneurJeu;
-        this.hero = hero;
         this.LARGEUR_CARTE_TOTALE = largeurCarte;
         this.HAUTEUR_CARTE_TOTALE = hauteurCarte;
 
@@ -61,8 +59,8 @@ public class CameraJeu {
 
     public void mettreAJourCamera() {
         // Position du héros
-        double heroX = hero.getPosX();
-        double heroY = hero.getPosY();
+        double heroX = Hero.getInstance().getPosX();
+        double heroY = Hero.getInstance().getPosY();
 
         // Calculer où devrait être la caméra pour centrer le héros
         double nouvelleCameraX = heroX - (LARGEUR_ECRAN / 2);
@@ -82,8 +80,8 @@ public class CameraJeu {
     }
 
     public void centrerSurHero() {
-        double heroX = hero.getPosX();
-        double heroY = hero.getPosY();
+        double heroX = Hero.getInstance().getPosX();
+        double heroY = Hero.getInstance().getPosY();
 
         this.cameraX = Math.max(0, Math.min(heroX - (LARGEUR_ECRAN / 2), LARGEUR_CARTE_TOTALE - LARGEUR_ECRAN));
         this.cameraY = Math.max(0, Math.min(heroY - (HAUTEUR_ECRAN / 2), HAUTEUR_CARTE_TOTALE - HAUTEUR_ECRAN));

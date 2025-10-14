@@ -3,6 +3,7 @@ package universite_paris8.iut.epereira.lunaria.modele.acteurs.Ennemis;
 import javafx.collections.ObservableList;
 import universite_paris8.iut.epereira.lunaria.modele.ConfigurationJeu;
 import universite_paris8.iut.epereira.lunaria.modele.Environement;
+import universite_paris8.iut.epereira.lunaria.modele.Terrain;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 
 import java.util.Map;
@@ -12,8 +13,8 @@ import java.util.Set;
 import static universite_paris8.iut.epereira.lunaria.modele.ConfigurationJeu.rdm;
 
 public abstract class EnnemiTerrestre extends Ennemi {
-    public EnnemiTerrestre(int pv, int v, int degats, int range, Environement env, Hero hero, double x, double y, int cooldown) {
-        super(pv, v, degats, range, env, hero, x, y, cooldown);
+    public EnnemiTerrestre(int pv, int v, int degats, int range, double x, double y, int cooldown) {
+        super(pv, v, degats, range,x, y, cooldown);
     }
     public void deplacement() {
         appliquerGravite();
@@ -37,10 +38,10 @@ public abstract class EnnemiTerrestre extends Ennemi {
     }
 
     public void deplacementPatrouille() {
-        double distanceHero = Math.abs(getPosX() - hero.getPosX());
+        double distanceHero = Math.abs(getPosX() - Hero.getInstance().getPosX());
 
         // Si le héros est proche ET vivant, passer en mode agressif
-        if (hero.getPv() > 0 && distanceHero < getDistanceDetection()) {
+        if (Hero.getInstance().getPv() > 0 && distanceHero < getDistanceDetection()) {
             changerMode(MODE_AGGRESSIF);
             return;
         }
@@ -82,7 +83,7 @@ public abstract class EnnemiTerrestre extends Ennemi {
 
     public void deplacementAggressif() {
         // Vérifier si le héros est mort
-        if (hero.getPv() <= 0) {
+        if (Hero.getInstance().getPv() <= 0) {
             changerMode(MODE_PATROUILLE);
             return;
         }
@@ -121,7 +122,7 @@ public abstract class EnnemiTerrestre extends Ennemi {
     }
 
     public void deplacementSimple() {
-        if (getPosX() < hero.getPosX()) {
+        if (getPosX() < Hero.getInstance().getPosX()) {
             deplacerHorizontalement(vitesseX);
         } else {
             deplacerHorizontalement(-vitesseX);
@@ -146,7 +147,7 @@ public abstract class EnnemiTerrestre extends Ennemi {
         int nextX = (int) (getPosX() / ConfigurationJeu.TAILLE_TUILE) + direction;
 
         // Si il y a un mur devant et qu'on est au sol, sauter
-        if (getEnv().getTerrain().estTangible(nextX, currentTileY)) {
+        if (Terrain.getInstance().estTangible(nextX, currentTileY)) {
             return true;
         }
 
@@ -157,14 +158,14 @@ public abstract class EnnemiTerrestre extends Ennemi {
 
     public double trouverHauteurSol(double x) { //trouve pour une colonne sa première tuile solide
         int tileX = (int) (x / ConfigurationJeu.TAILLE_TUILE); //conversion de pos(x) en id de tuile
-        ObservableList<Integer> terrain = getEnv().getTerrain().getTableau();
+        ObservableList<Integer> terrain = Terrain.getInstance().getTableau();
 
         for (int tileY = 0; tileY < terrain.size(); tileY++) {  // parcours la map (vertical) pour trouver la premiere tuile solide
-            if (getEnv().getTerrain().estTangible(tileX, tileY)) {
+            if (Terrain.getInstance().estTangible(tileX, tileY)) {
                 return tileY * ConfigurationJeu.TAILLE_TUILE;
             }
         }
-        return getEnv().getHeight();
+        return Environement.getInstanceof().getHeight();
     }
 
     @Override
@@ -181,7 +182,7 @@ public abstract class EnnemiTerrestre extends Ennemi {
         int newX = current.x + dir;
 
         // Vérifier les limites
-        if (newX < 0 || newX >= getEnv().getTerrain().getTableau().size()){
+        if (newX < 0 || newX >= Terrain.getInstance().getTableau().size()){
             return;
         }
 

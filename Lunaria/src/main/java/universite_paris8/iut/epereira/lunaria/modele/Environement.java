@@ -16,8 +16,6 @@ import java.util.List;
 
 public class Environement {
     static private Environement uniqueInstance = null;
-    private Terrain terrain;
-    private Hero hero;
     private int width;
     private int height;
     private ArrayList<Acteur> acteurs;
@@ -31,12 +29,10 @@ public class Environement {
     private Inventaire marchand;
     private ArrayList<Craft> listeCraft;
 
-    public Environement() {
+    private Environement() {
         width = ConfigurationJeu.WIDTH_TILES * ConfigurationJeu.TAILLE_TUILE;
         height = ConfigurationJeu.HEIGHT_TILES * ConfigurationJeu.TAILLE_TUILE;
-        this.terrain = new Terrain(width / ConfigurationJeu.TAILLE_TUILE, height / ConfigurationJeu.TAILLE_TUILE);
-        this.hero = new Hero(this);
-        hero.initialiserHero();
+        Hero.getInstance().initialiserHero();
         pnjs = new ArrayList<>();
         acteurs = new ArrayList<>();
         listeCraft = new ArrayList<>();
@@ -53,34 +49,35 @@ public class Environement {
         initTest();
     }
 
-    private void initEnnemieASpawner() {
-        EnnemiASpawner.add( new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
-        EnnemiASpawner.add(new Aigle(1, 1, 1, 50, this, hero, 0, 0,5));
-        EnnemiASpawner.add(new Adepte(1, 1, 1, 50, this, hero, 0, 0,5));
-    }
-
-    private void initListeCraft() {
-        listeCraft.add(new CraftHacheBois(this));
-        listeCraft.add(new CraftPiocheBois(this));
-        listeCraft.add(new CraftHachePierre(this));
-        listeCraft.add(new CraftPiochePierre(this));
-    }
-
-    private void InitActeurs() {
-        acteurs.add(new Mouton(20, 1, this, 500, 400));
-        acteurs.add(new Aleksa(100, 1, this, 800, 400));
-        acteurs.add(hero);
-    }
-    public Environement getInstanceof(){
+    public static Environement getInstanceof(){
         if (uniqueInstance == null)
             uniqueInstance = new Environement();
         return uniqueInstance;
     }
 
+    private void initEnnemieASpawner() {
+        EnnemiASpawner.add( new Adepte(1, 1, 1, 50, 0, 0,5));
+        EnnemiASpawner.add(new Aigle(1, 1, 1, 50,0,0,5));
+        EnnemiASpawner.add(new Adepte(1, 1, 1, 50, 0, 0,5));
+    }
+
+    private void initListeCraft() {
+        listeCraft.add(new CraftHacheBois());
+        listeCraft.add(new CraftPiocheBois());
+        listeCraft.add(new CraftHachePierre());
+        listeCraft.add(new CraftPiochePierre());
+    }
+
+    private void InitActeurs() {
+        acteurs.add(new Mouton(20, 1,  500, 400));
+        acteurs.add(new Aleksa(100, 1,  800, 400));
+        acteurs.add(Hero.getInstance());
+    }
+
     public void update() { //faire agir tout le monde et supprimer les morts
         spawnerActeurs();
         supprimerActeursMarques();
-        getHero().saciete();
+        Hero.getInstance().saciete();
     }
 
     public void spawnerActeurs() {
@@ -149,20 +146,12 @@ public class Environement {
         return listeCraft;
     }
 
-    public Hero getHero() {
-        return hero;
-    }
-
     public ArrayList<PNJ> getPNJs() {
         for (Acteur pnj : getActeurs()) {
             if (pnj instanceof PNJ)
                 pnjs.add((PNJ) pnj);
         }
         return pnjs;
-    }
-
-    public Terrain getTerrain() {
-        return terrain;
     }
 
     public Inventaire getMarchand() {
@@ -175,13 +164,13 @@ public class Environement {
     }
 
     public boolean verifCasser(int x, int y) {
-        Item itemEquipe = this.getHero().getInv().getItemEquipeSousFormeItem();
+        Item itemEquipe = Hero.getInstance().getInv().getItemEquipeSousFormeItem();
 
         if (itemEquipe == null) {
             return false;
         }
 
-        int typeBloc = this.getTerrain().getTableau().get(getTerrain().getPos(x, y));
+        int typeBloc = Terrain.getInstance().getTableau().get(Terrain.getInstance().getPos(x, y));
         return itemEquipe.peutCasser(typeBloc);
     }
 
@@ -200,18 +189,18 @@ public class Environement {
 
     public void initTest() {
         Item item = new Terre();
-        hero.getInv().getListeditem().set(19, item);
-        hero.getInv().getQuantite()[19].set(10);
+        Hero.getInstance().getInv().getListeditem().set(19, item);
+        Hero.getInstance().getInv().getQuantite()[19].set(10);
     }
 
     public boolean placerBloc(int tuileX, int tuileY,Item itemEquipe) {
         if (itemEquipe != null)
-            if (terrain.getTableau().get(terrain.getPos(tuileX, tuileY)) == 0) {
-                if (hero.estDansRange(tuileX, tuileY)) {
-                    int typeBloc = terrain.getTableau().get(terrain.getPos(tuileX, tuileY));
+            if (Terrain.getInstance().getTableau().get(Terrain.getInstance().getPos(tuileX, tuileY)) == 0) {
+                if (Hero.getInstance().estDansRange(tuileX, tuileY)) {
+                    int typeBloc = Terrain.getInstance().getTableau().get(Terrain.getInstance().getPos(tuileX, tuileY));
 
-                    if (hero.getInv().getItemEquipeSousFormeItem().peutEtrePlaceSur(typeBloc)) {
-                        hero.placerBloc(tuileX, tuileY);
+                    if (Hero.getInstance().getInv().getItemEquipeSousFormeItem().peutEtrePlaceSur(typeBloc)) {
+                        Hero.getInstance().placerBloc(tuileX, tuileY);
                         return true;
                     }
                 }

@@ -15,8 +15,8 @@ public abstract class EnnemiVolant extends Ennemi {
     private double amplitudeVol = 100; // variation maximale autour de la position centrale
 
 
-    public EnnemiVolant(int pv, int v, int degats, int range, Environement env, Hero hero, double x, double y, int cooldown) {
-        super(pv, v, degats, range, env, hero, x, y, cooldown);
+    public EnnemiVolant(int pv, int v, int degats, int range, double x, double y, int cooldown) {
+        super(pv, v, degats, range,x, y, cooldown);
     }
 
     public  void deplacement() {
@@ -40,10 +40,10 @@ public abstract class EnnemiVolant extends Ennemi {
 
 @Override
 public void deplacementPatrouille() {
-    double distanceHero = Math.abs(getPosX() - hero.getPosX());
+    double distanceHero = Math.abs(getPosX() - Hero.getInstance().getPosX());
 
     // Si le héros est proche ET vivant, passer en mode agressif
-    if (hero.getPv() > 0 && distanceHero < getDistanceDetection()) {
+    if (Hero.getInstance().getPv() > 0 && distanceHero < getDistanceDetection()) {
         changerMode(MODE_AGGRESSIF);
         return;
     }
@@ -103,13 +103,13 @@ public void deplacementPatrouille() {
 
     public void deplacementAggressif()  {
         // Vérifier si le héros est mort
-        if (hero.getPv() <= 0) {
+        if (Hero.getInstance().getPv() <= 0) {
             changerMode(MODE_PATROUILLE);
             return;
         }
 
         // Déplacement horizontal vers le héros
-        double distanceX = hero.getPosX() - getPosX();
+        double distanceX = Hero.getInstance().getPosX() - getPosX();
         if (Math.abs(distanceX) > 5) { // Seuil de proximité
             deplacerHorizontalement(distanceX>0?
                     vitesseX * 1.1 :
@@ -117,7 +117,7 @@ public void deplacementPatrouille() {
         }
 
         // Déplacement vertical vers le héros
-        double distanceY = hero.getPosY() - getPosY();
+        double distanceY = Hero.getInstance().getPosY() - getPosY();
         double vitesseVerticale = 2.5; //pour descendre plus vite
 
         if (Math.abs(distanceY) > 10) { // Seuil de proximité vertical
@@ -128,15 +128,15 @@ public void deplacementPatrouille() {
     }
 
     public void deplacementSimple() {
-        deplacerHorizontalement(getPosX() < hero.getPosX()?
+        deplacerHorizontalement(getPosX() < Hero.getInstance().getPosX()?
                         vitesseX:
                         -vitesseX);
     }
 
     @Override
     public void explorerMouvements(Point current, Queue<Point> queue, Set<Point> visited, Map<Point, Point> parent) {
-        double dx = hero.getPosX() - getPosX();
-        double dy = hero.getPosY() - getPosY();
+        double dx = Hero.getInstance().getPosX() - getPosX();
+        double dy = Hero.getInstance().getPosY() - getPosY();
 
         double directionX = Math.signum(dx);
         double directionY = Math.signum(dy);

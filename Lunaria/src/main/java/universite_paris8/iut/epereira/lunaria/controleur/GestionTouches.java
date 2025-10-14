@@ -1,35 +1,31 @@
 package universite_paris8.iut.epereira.lunaria.controleur;
 
 import javafx.scene.input.KeyEvent;
-import javafx.scene.input.MouseEvent;
 import universite_paris8.iut.epereira.lunaria.modele.Environement;
+import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.mobPassif.PNJ;
 
-import java.security.Key;
-
 public class GestionTouches {
-    private Environement env;
     private Controleur controleur;
 
-    public GestionTouches(Environement env, Controleur controleur) {
-        this.env = env;
+    public GestionTouches(Controleur controleur) {
         this.controleur = controleur;
     }
 
     public void gererTouchePressee(KeyEvent event) {
         switch (event.getCode()) {
             case SPACE, Z: //sauter
-                env.getHero().getActions().set(0, true);
+                Hero.getInstance().getActions().set(0, true);
                 break;
             case Q: //aller a gauche
-                env.getHero().getActions().set(3, true);
+                Hero.getInstance().getActions().set(3, true);
                 break;
             case D: //aller a droite
-                env.getHero().getActions().set(2, true);
+                Hero.getInstance().getActions().set(2, true);
                 break;
             case ESCAPE: //mettre le jeux en pause
-                env.getHero().getActions().set(5, !env.getHero().getActions().get(5));
-                if (env.getHero().getActions().get(5)) {
+                Hero.getInstance().getActions().set(5, !Hero.getInstance().getActions().get(5));
+                if (Hero.getInstance().getActions().get(5)) {
                     controleur.getPauseID().setVisible(true);
                     controleur.getGestionBoucle().arreter();
                 } else {
@@ -38,10 +34,10 @@ public class GestionTouches {
                 }
                 break;
             case I: //ouvrire ou fermer l'inventaire
-                if (env.getHero().getActions().get(5)) {
+                if (Hero.getInstance().getActions().get(5)) {
 
                 } else {
-                    env.getHero().getActions().set(4, !env.getHero().getActions().get(4));
+                    Hero.getInstance().getActions().set(4, !Hero.getInstance().getActions().get(4));
                     if (controleur.getGestionInventaire().getInventaireBooleanOvert()) {
                         controleur.getGestionInventaire().setInvVisible(true);
                         controleur.getGestionInventaire().setInventaireBooleanOvert(!controleur.getGestionInventaire().getInventaireBooleanOvert());
@@ -53,13 +49,13 @@ public class GestionTouches {
                 }
                 break;
             case E:
-                for(PNJ pnj : env.getPNJs()) {
-                    double distanceX = Math.abs(env.getHero().getPosX() - pnj.getPosX());
-                    double distanceY = Math.abs(env.getHero().getPosY() - pnj.getPosY());
+                for(PNJ pnj : Environement.getInstanceof().getPNJs()) {
+                    double distanceX = Math.abs(Hero.getInstance().getPosX() - pnj.getPosX());
+                    double distanceY = Math.abs(Hero.getInstance().getPosY() - pnj.getPosY());
                     double distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
 
-                    if (distance <= env.getHero().getRange()) {
-                        env.setMarchand(pnj.getInv());
+                    if (distance <=Hero.getInstance().getRange()) {
+                        Environement.getInstanceof().setMarchand(pnj.getInv());
                     }
                 }
                 break;
@@ -105,13 +101,13 @@ public class GestionTouches {
     public void gererToucheRelachee(KeyEvent event) {
         switch (event.getCode()) {
             case SPACE, Z:
-                env.getHero().getActions().set(0, false);
+                Hero.getInstance().getActions().set(0, false);
                 break;
             case Q:
-                env.getHero().getActions().set(3, false);
+                Hero.getInstance().getActions().set(3, false);
                 break;
             case D:
-                env.getHero().getActions().set(2, false);
+                Hero.getInstance().getActions().set(2, false);
                 break;
         }
     }

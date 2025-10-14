@@ -8,8 +8,6 @@ import universite_paris8.iut.epereira.lunaria.modele.Terrain;
 
 
 public class VueTerrain {
-    private Terrain tableau;
-    private Environement env;
     private Controleur controleur;
 
     private Image imageVide;
@@ -20,15 +18,12 @@ public class VueTerrain {
     private Image imageBois;
     private Image imagePlanche;
 
-    public VueTerrain(Environement env, Controleur controleur) {
+    public VueTerrain(Controleur controleur) {
         this.controleur = controleur;
-        this.env = env;
         controleur.getTabJeu().setPrefWidth(ConfigurationJeu.WIDTH_SCREEN);
         controleur.getTabJeu().setPrefHeight(ConfigurationJeu.HEIGHT_SCREEN);
         controleur.getTilePaneId().setPrefWidth(ConfigurationJeu.WIDTH_SCREEN);
         controleur.getTilePaneId().setPrefHeight(ConfigurationJeu.HEIGHT_TILES);
-
-        tableau = env.getTerrain();
 
         imageVide = new Image(getClass().getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/Vide.png"));
         imageTerre = new Image(getClass().getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/Terre.png"));

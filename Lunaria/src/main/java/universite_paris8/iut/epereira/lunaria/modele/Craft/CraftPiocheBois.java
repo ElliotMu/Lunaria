@@ -6,8 +6,8 @@ import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Planche;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.PiocheBois;
 
 public class CraftPiocheBois extends Craft{
-    public CraftPiocheBois(Environement env) {
-        super(env, new PiocheBois());
+    public CraftPiocheBois() {
+        super( new PiocheBois());
         super.addItem(new Planche(),30);
     }
 }

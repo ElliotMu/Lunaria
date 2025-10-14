@@ -7,5 +7,5 @@ import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 public interface Arme {
     int getDegats();
     int getPortee();
-    void attaquer(Hero hero, Acteur cible);
+    void attaquer(Acteur cible);
 }

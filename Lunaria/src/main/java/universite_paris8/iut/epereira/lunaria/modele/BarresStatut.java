@@ -11,6 +11,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
+import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 
 public class BarresStatut extends Pane {
 
@@ -112,10 +113,10 @@ public class BarresStatut extends Pane {
     private BarreIndividuelle barreVie;
     private BarreIndividuelle barreFaim;
 
-    public BarresStatut(int pvMax, int faimMax, int largeur, int hauteurBarre) {
+    public BarresStatut(int faimMax, int largeur, int hauteurBarre) {
         VBox container = new VBox(10); // Espacement de 10 pixels entre les barres
         // Créer les barres
-        barreVie = new BarreIndividuelle("Vie", pvMax, largeur, hauteurBarre, Color.LIMEGREEN);
+        barreVie = new BarreIndividuelle("Vie", Hero.getInstance().getPv(), largeur, hauteurBarre, Color.LIMEGREEN);
         barreFaim = new BarreIndividuelle("Faim", faimMax, largeur, hauteurBarre, Color.CHOCOLATE);
         container.getChildren().addAll(barreVie, barreFaim);
         getChildren().add(container);

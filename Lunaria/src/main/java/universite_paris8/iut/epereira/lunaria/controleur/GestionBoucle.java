@@ -6,16 +6,13 @@ import javafx.animation.Timeline;
 import javafx.util.Duration;
 import universite_paris8.iut.epereira.lunaria.modele.Acteur;
 import universite_paris8.iut.epereira.lunaria.modele.Environement;
-import universite_paris8.iut.epereira.lunaria.modele.acteurs.Ennemis.Ennemi;
+import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 import universite_paris8.iut.epereira.lunaria.vue.VueActeur;
 import universite_paris8.iut.epereira.lunaria.vue.VueActeurFactory;
-import universite_paris8.iut.epereira.lunaria.vue.VueAdepte;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class GestionBoucle {
-    private Environement env;
     private Controleur controleur;
     //game loop
     private Timeline gameLoop;
@@ -25,8 +22,7 @@ public class GestionBoucle {
     private static final int FRAMES_POUR_60_SECONDES = FRAMES_PAR_SECONDE * 60;
 
 
-    public GestionBoucle(Environement env, Controleur controleur){
-        this.env = env;
+    public GestionBoucle(Controleur controleur){
         this.controleur = controleur;
     }
     //création de la boucle de jeux
@@ -37,14 +33,14 @@ public class GestionBoucle {
         gameLoop.setCycleCount(Animation.INDEFINITE);
     }
     public void miseAJourJeu() {
-        List<Acteur> acteursASupprimer = env.getActeursASupprimer();
+        List<Acteur> acteursASupprimer = Environement.getInstanceof().getActeursASupprimer();
         supprimerActeruMort(acteursASupprimer);
 
-        env.supprimerActeursMarques();
-        env.update();
+        Environement.getInstanceof().supprimerActeursMarques();
+        Environement.getInstanceof().update();
         controleur.getCamera().mettreAJourCamera();
 
-        for (Acteur acteur : env.getActeurs()) {
+        for (Acteur acteur : Environement.getInstanceof().getActeurs()) {
             VueActeur vueActeurExistante = controleur.getVueActeur(acteur);
             if (vueActeurExistante == null) {
                 VueActeur nouvelleVue = VueActeurFactory.creerVue(acteur, controleur);
@@ -53,8 +49,8 @@ public class GestionBoucle {
         }
 
         int i = 0;
-        while (i < env.getActeurs().size()) {
-            Acteur a = env.getActeurs().get(i);
+        while (i < Environement.getInstanceof().getActeurs().size()) {
+            Acteur a = Environement.getInstanceof().getActeurs().get(i);
             double oldX = a.getPosX();
             a.agit();
             double deltaX = a.getPosX() - oldX;
@@ -67,14 +63,14 @@ public class GestionBoucle {
             i++;
         }
 
-        controleur.getEcu().setText(env.getHero().getEcu()+"");
-        controleur.getBarreDeVieHero().mettreAJour(env.getHero().getPv(),env.getHero().getFaim());
+        controleur.getEcu().setText(Hero.getInstance().getEcu()+"");
+        controleur.getBarreDeVieHero().mettreAJour(Hero.getInstance().getPv(),Hero.getInstance().getFaim());
 
 
-        controleur.getBarreDeVieHero().mettreAJour(env.getHero().getPv(),env.getHero().getFaim());
+        controleur.getBarreDeVieHero().mettreAJour(Hero.getInstance().getPv(),Hero.getInstance().getFaim());
         compteurFrames++;
         if (compteurFrames >= FRAMES_POUR_60_SECONDES) {
-            this.env.changerEtatJour();
+           Environement.getInstanceof().changerEtatJour();
             compteurFrames = 0; // Reset du compteur
         }
 

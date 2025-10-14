@@ -9,8 +9,8 @@ import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils.Pi
 
 public class CraftPiochePierre extends Craft {
 
-    public CraftPiochePierre(Environement env) {
-        super(env, new PiochePierre());
+    public CraftPiochePierre() {
+        super( new PiochePierre());
         super.addItem(new Planche(),10);
         super.addItem(new Pierre(),30);
     }

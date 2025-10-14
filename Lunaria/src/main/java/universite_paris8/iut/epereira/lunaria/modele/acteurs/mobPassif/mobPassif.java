@@ -7,7 +7,7 @@ public abstract class mobPassif extends Acteur {
     protected int direction = 1;
     protected int tempsAvantChangement = 0;
     protected int dureeAction = (int)(Math.random() * 120 + 60); // 1-3 secondes
-    public mobPassif(int pv, int v, Environement env, double x, double y) {
-        super(pv, v, env, x, y);
+    public mobPassif(int pv, int v, double x, double y) {
+        super(pv, v, x, y);
     }
 }

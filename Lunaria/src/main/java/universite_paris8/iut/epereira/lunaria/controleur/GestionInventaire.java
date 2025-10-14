@@ -23,7 +23,6 @@ public class GestionInventaire{
     private Inventaire inv;
     private boolean cooldownInv;
     private TilePane tilePane;
-    private Hero hero;
 
     //garde quel slot de l'inventaire est selectioné
     private int isSelectedInHand;
@@ -32,14 +31,13 @@ public class GestionInventaire{
     //boolean popur savoir si l'inventaire est ouvert ou pas.
     private boolean inventaireBooleanOvert;
 
-    public GestionInventaire(Hero hero, boolean isHero, Inventaire inv, TilePane tilePane, Controleur controleur){
+    public GestionInventaire(boolean isHero, TilePane tilePane, Controleur controleur){
         this.controleur = controleur;
         isSelectedInHand = 0;
         cooldownInv = true;
         this.isHero = isHero;
-        this.hero = hero;
         librairiImage = new LoadImage();
-        this.inv = inv;
+        this.inv = Hero.getInstance().getInv();
         this.tilePane = tilePane;
         initPane();
     }
@@ -60,7 +58,6 @@ public class GestionInventaire{
         for (int i = 0; i < inv.getTaille(); i++) {
             Label labelQuantite = new Label();
 
-            //env.getHero().getInv().getQuantite()[i].addListener(((observableValue, number, t1) -> env.updateCraft()));
             labelQuantite.textProperty().bind(inv.getQuantite()[i].asString());
             labelQuantite.setStyle("-fx-background-color: grey");
 
@@ -156,20 +153,20 @@ public class GestionInventaire{
             System.out.println("entrer dnas inv");
             int index = Integer.parseInt(vbox.getId());
             // System.out.println("index vbox " + index);
-            if (inv.getListeditem().get(index) == null && hero.getSouris() == null ) {
+            if (inv.getListeditem().get(index) == null && Hero.getInstance().getSouris() == null ) {
                 System.out.println("entrer case null");
             } else {
                 if (event.getButton() == MouseButton.PRIMARY && isHero) {
                     System.out.println("entrer even.getButton == primary");
-                    hero.clickPrimaire(index);
+                    Hero.getInstance().clickPrimaire(index);
                 } else if (event.getButton() == MouseButton.SECONDARY && isHero) {
                     System.out.println(" entrer even.getButton == secondary");
-                    if (hero.getSouris() != null) {
+                    if (Hero.getInstance().getSouris() != null) {
                         //System.out.println("entrer souris plein");
-                        hero.clickSecondairePlein(index);
-                    } else if (hero.getSouris() == null) {
+                        Hero.getInstance().clickSecondairePlein(index);
+                    } else if (Hero.getInstance().getSouris() == null) {
                         //System.out.println("entrer souris vide");
-                        hero.clickSecondaireVide(index);
+                        Hero.getInstance().clickSecondaireVide(index);
                     } else {
                         System.out.println("error, souris null avec quantite ou quantite avec souris non null");
                     }

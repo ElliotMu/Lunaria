@@ -20,7 +20,6 @@ public abstract class Acteur {
     protected SimpleIntegerProperty ecu;
     public DoubleProperty x;
     public DoubleProperty y;
-    private Environement env;
     public double GRAVITE = 0.2;
     public boolean collision;
     public boolean auSol;
@@ -28,11 +27,10 @@ public abstract class Acteur {
     public boolean attackOnCooldown = false;
     public int cooldownAttack;
 
-    public Acteur(int pv, int v, Environement env, double x, double y) {
+    public Acteur(int pv, int v,  double x, double y) {
         ecu = new SimpleIntegerProperty(0);
         this.pv = pv;
         this.vitesseX = v;
-        this.env = env;
         id = "A"+compteur;
         compteur++;
         this.posX = x;
@@ -40,8 +38,8 @@ public abstract class Acteur {
         cooldownAttack = 5;
         this.x = new SimpleDoubleProperty(x);
         this.y = new SimpleDoubleProperty(y);
-        collision = env.getTerrain().estEnCollision(this);
-        auSol = env.getTerrain().estAuSol(this);
+        collision =Terrain.getInstance().estEnCollision(this);
+        auSol = Terrain.getInstance().estAuSol(this);
     }
 
     public abstract void loot();
@@ -53,7 +51,7 @@ public abstract class Acteur {
     }
 
     public void appliquerGravite() {
-        auSol = getEnv().getTerrain().estAuSol(this);
+        auSol = Terrain.getInstance().estAuSol(this);
 
         if (!auSol) {
             vitesseY += GRAVITE;
@@ -68,7 +66,7 @@ public abstract class Acteur {
         if (vitesseY == 0) return;
         double oldY = posY;
         posY += vitesseY;
-        collision = getEnv().getTerrain().estEnCollision(this);
+        collision = Terrain.getInstance().estEnCollision(this);
         if (collision) {
             posY = oldY;
             if (vitesseY > 0) {
@@ -76,7 +74,7 @@ public abstract class Acteur {
             }
             vitesseY = 0;
         } else {
-            auSol = getEnv().getTerrain().estAuSol(this);
+            auSol = Terrain.getInstance().estAuSol(this);
             if (auSol && vitesseY > 0) {
                 vitesseY = 0;
             }
@@ -84,15 +82,15 @@ public abstract class Acteur {
         updateVisualPosition();
     }
     public void estMort(){
-        env.retirer(this);
-        env.marquerPourSuppression(this);
+        Environement.getInstanceof().retirer(this);
+        Environement.getInstanceof().marquerPourSuppression(this);
         loot();
     }
     public void deplacerHorizontalement(double deltaX) {
         if (deltaX == 0) return;
         double oldX = posX;
         posX += deltaX;
-        if (getEnv().getTerrain().estEnCollision(this)) {
+        if (Terrain.getInstance().estEnCollision(this)) {
             posX = oldX;
         }
         updateVisualPosition();
@@ -120,10 +118,6 @@ public abstract class Acteur {
 
     public double getPosX() {
         return posX;
-    }
-
-    public Environement getEnv() {
-        return env;
     }
 
     public String getId() {

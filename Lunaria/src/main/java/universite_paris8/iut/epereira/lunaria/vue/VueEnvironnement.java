@@ -17,7 +17,7 @@ public class VueEnvironnement {
     }
 
     public void setBackground(){
-        if (controleur.getEnv().getEtatJour().getValue())
+        if (Environement.getInstanceof().getEtatJour().getValue())
             controleur.getBackground().setImage(imageJour);
         else
             controleur.getBackground().setImage(imagenuit);

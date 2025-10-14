@@ -10,8 +10,8 @@ public class ViandeDeMouton extends Item implements Consommable {
     }
 
     @Override
-    public void consommer(Hero hero) {
-        hero.restaurerFaim(getValeurNutritive());
+    public void consommer() {
+        Hero.getInstance().restaurerFaim(getValeurNutritive());
         System.out.println("Vous avez mangé de la viande de mouton !");
     }
 

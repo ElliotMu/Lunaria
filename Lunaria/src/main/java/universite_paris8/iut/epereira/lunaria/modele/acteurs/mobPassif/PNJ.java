@@ -14,8 +14,8 @@ public abstract class PNJ extends mobPassif{
     protected Boolean marchand;
     protected Inventaire inv;
 
-    public PNJ(int pv, int v, Environement env, double x, double y, String description, boolean marchand) {
-        super(pv, v, env, x, y);
+    public PNJ(int pv, int v,double x, double y, String description, boolean marchand) {
+        super(pv, v, x, y);
         this.description = description;
         this.marchand = marchand;
         inv = new Inventaire(9);
@@ -29,7 +29,7 @@ public abstract class PNJ extends mobPassif{
 
         if (tempsAvantChangement >= dureeAction) {
             double rand = Math.random();
-            if (getEnv().getMarchand() != inv) {
+            if (Environement.getInstanceof().getMarchand() != inv) {
 
                 if (rand < 0.3) {
                     direction = -1; // gauche

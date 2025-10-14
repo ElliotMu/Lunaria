@@ -11,7 +11,7 @@ public class VueActeurFactory {
 
     public static VueActeur creerVue(Acteur acteur, Controleur controleur) {
         if (acteur instanceof Hero) {
-            return new VueHero((Hero) acteur, controleur);
+            return new VueHero(controleur);
         } else if (acteur instanceof Ennemi) {
             if(acteur instanceof Aigle)
                 return new VueAigle((Ennemi) acteur, controleur);

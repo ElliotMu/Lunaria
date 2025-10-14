@@ -1,13 +1,9 @@
 package universite_paris8.iut.epereira.lunaria.controleur;
 
-import javafx.animation.Timeline;
 import javafx.application.Platform;
-import javafx.beans.value.ChangeListener;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -59,8 +55,6 @@ public class Controleur implements Initializable {
     //Barrre de vie du hero
     private BarresStatut barreDuHero;
 
-    //lier acteur avec leur sprites et animation
-    private Environement env;
 
     //Controler la map
     private VueTerrain gestionMap;
@@ -85,14 +79,13 @@ public class Controleur implements Initializable {
     @Override //initialization
     public void initialize(URL url, ResourceBundle resourceBundle) {
         //Création de l'environement
-        env = new Environement();
         // CRÉER LA CAMÉRA
         double largeurCarteComplete = ConfigurationJeu.WIDTH_TILES * ConfigurationJeu.TAILLE_TUILE; // 100 * 16 = 1600
         double hauteurCarteComplete = ConfigurationJeu.HEIGHT_TILES * ConfigurationJeu.TAILLE_TUILE; // 100 * 16 = 1600
 
-        camera = new CameraJeu(terrainGrid, tabJeu, env.getHero(), largeurCarteComplete, hauteurCarteComplete);
+        camera = new CameraJeu(terrainGrid, tabJeu,largeurCarteComplete, hauteurCarteComplete);
         lecteurAudio = new LecteurAudio();
-        v = new VueHero(env.getHero(), this);
+        v = new VueHero( this);
 
         tilePaneInventaire.toFront();
         tilePaneCraft.toFront();
@@ -100,10 +93,10 @@ public class Controleur implements Initializable {
         LoadImage imgLoad = new LoadImage();
         ImageView img1,img2,img3,img4;
 
-        img1 = new ImageView(imgLoad.selectImage(env.getListeCraft().get(0).getResultat()));
-        img2 = new ImageView(imgLoad.selectImage(env.getListeCraft().get(1).getResultat()));
-        img3 = new ImageView(imgLoad.selectImage(env.getListeCraft().get(2).getResultat()));
-        img4 = new ImageView(imgLoad.selectImage(env.getListeCraft().get(3).getResultat()));
+        img1 = new ImageView(imgLoad.selectImage(Environement.getInstanceof().getListeCraft().get(0).getResultat()));
+        img2 = new ImageView(imgLoad.selectImage(Environement.getInstanceof().getListeCraft().get(1).getResultat()));
+        img3 = new ImageView(imgLoad.selectImage(Environement.getInstanceof().getListeCraft().get(2).getResultat()));
+        img4 = new ImageView(imgLoad.selectImage(Environement.getInstanceof().getListeCraft().get(3).getResultat()));
 
         img1.setOnMouseClicked(event -> craftHacheBois());
         img2.setOnMouseClicked(event -> craftPiocheBois());
@@ -125,22 +118,19 @@ public class Controleur implements Initializable {
         vbox3.getChildren().add(img3);
         vbox4.getChildren().add(img4);
 
-        // Récupération du terrain
-        Terrain terrain = env.getTerrain();
 
         // 2. Configuration du terrain (observateur)
-        ObsTerrain obsTerrain = new ObsTerrain(terrainGrid, terrain.getWidth());
-        terrain.getTableau().addListener(obsTerrain);
-        for (int i = 0; i < terrain.getTableau().size(); i++) {
-            obsTerrain.updateTuile(i, terrain.getTableau().get(i));
+        ObsTerrain obsTerrain = new ObsTerrain(terrainGrid, Terrain.getInstance().getWidth());
+        Terrain.getInstance().getTableau().addListener(obsTerrain);
+        for (int i = 0; i < Terrain.getInstance().getTableau().size(); i++) {
+            obsTerrain.updateTuile(i, Terrain.getInstance().getTableau().get(i));
         }
 
         // 3. Créer les vues d'acteurs
         vuesActeurs.add(v);
 
-        Hero hero = env.getHero();
-        for (Acteur a : env.getActeurs()) {
-            if (a != hero) {
+        for (Acteur a : Environement.getInstanceof().getActeurs()) {
+            if (a != Hero.getInstance()) {
                 VueActeur vue = VueActeurFactory.creerVue(a, this);
                 vuesActeurs.add(vue);
             }
@@ -152,17 +142,17 @@ public class Controleur implements Initializable {
         // 5. Initialiser les autres gestionnaires
         this.vueEnvironnement = new VueEnvironnement(this);
         initialiserAudio();
-        env.getEtatJour().addListener((e-> vueEnvironnement.setBackground()));
+        Environement.getInstanceof().getEtatJour().addListener((e-> vueEnvironnement.setBackground()));
 
         //initialisation du gestionaire de la map
-        gestionMap = new VueTerrain(env, this);
-        gestionTouches = new GestionTouches(env, this);
-        gestionSouris = new GestionSouris(env, this);
-        gestionInventaire = new GestionInventaire(hero,true,hero.getInv(),tilePaneInventaire,this);
-        gestionBoucle = new GestionBoucle(env, this);
+        gestionMap = new VueTerrain( this);
+        gestionTouches = new GestionTouches(this);
+        gestionSouris = new GestionSouris(this);
+        gestionInventaire = new GestionInventaire(true, tilePaneInventaire,this);
+        gestionBoucle = new GestionBoucle(this);
 
         // 6. Éléments d'interface
-        barreDuHero = new BarresStatut(env.getHero().getPv(), 200, 200, 20);
+        barreDuHero = new BarresStatut(200, 200, 20);
         barreDuHero.setTranslateX(ConfigurationJeu.WIDTH_SCREEN - 230);
         barreDuHero.setTranslateY(30);
         tabJeu.getChildren().add(barreDuHero); // Directement au tabJeu, pas au conteneur monde
@@ -181,7 +171,7 @@ public class Controleur implements Initializable {
         lecteurAudio.jouerSon("src/main/resources/universite_paris8/iut/epereira/lunaria/DossierMap/jour.wav");
 
         // Listener pour changement jour/nuit
-        env.getEtatJour().addListener((obs, oldVal, newVal) -> {
+         Environement.getInstanceof().getEtatJour().addListener((obs, oldVal, newVal) -> {
             lecteurAudio.arreter();
             if (newVal) {
                 lecteurAudio.jouerSon("src/main/resources/universite_paris8/iut/epereira/lunaria/DossierMap/jour.wav");
@@ -200,34 +190,33 @@ public class Controleur implements Initializable {
     //craft des différent items
     @FXML
     public void craftHacheBois(){
-        System.out.println(env.getHero().getSouris());
-        if (env.getHero().getSouris() == null){
-            env.getHero().setSouris(env.getListeCraft().get(0).crafting());
-            env.getHero().setQuantiteItem(1);
+        if (Hero.getInstance().getSouris() == null){
+            Hero.getInstance().setSouris(Environement.getInstanceof().getListeCraft().get(0).crafting());
+            Hero.getInstance().setQuantiteItem(1);
         }
     }
 
     @FXML
     public void craftPiocheBois(){
-        if (env.getHero().getSouris() == null){
-            env.getHero().setSouris(env.getListeCraft().get(1).crafting());
-            env.getHero().setQuantiteItem(1);
+        if (Hero.getInstance().getSouris() == null){
+            Hero.getInstance().setSouris(Environement.getInstanceof().getListeCraft().get(1).crafting());
+            Hero.getInstance().setQuantiteItem(1);
         }
     }
 
     @FXML
     public void craftHachePierre(){
-        if (env.getHero().getSouris() == null){
-            env.getHero().setSouris(env.getListeCraft().get(2).crafting());
-            env.getHero().setQuantiteItem(1);
+        if (Hero.getInstance().getSouris() == null){
+            Hero.getInstance().setSouris(Environement.getInstanceof().getListeCraft().get(2).crafting());
+            Hero.getInstance().setQuantiteItem(1);
         }
     }
 
     @FXML
     public void craftPiochePierre(){
-        if(env.getHero().getSouris() == null){
-            env.getHero().setSouris(env.getListeCraft().get(3).crafting());
-            env.getHero().setQuantiteItem(1);
+        if(Hero.getInstance().getSouris() == null){
+            Hero.getInstance().setSouris(Environement.getInstanceof().getListeCraft().get(3).crafting());
+            Hero.getInstance().setQuantiteItem(1);
         }
     }
 
@@ -257,10 +246,6 @@ public class Controleur implements Initializable {
 
     public TilePane getTilePaneInventaire() {
         return tilePaneInventaire;
-    }
-
-    public Environement getEnv() {
-        return env;
     }
 
     public VueActeur getVueActeur(Acteur acteur) {

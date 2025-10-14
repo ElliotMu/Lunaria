@@ -5,6 +5,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class Terrain {
+    private static Terrain uniqueInstance = null;
     private int width;
     private int height;
     private ObservableList<Integer> tableau;
@@ -23,14 +24,22 @@ public class Terrain {
 
      */
 
-    public Terrain(int width, int height) {
-        this.width = width;
-        this.height = height;
+    public Terrain() {
+        height = ConfigurationJeu.HEIGHT_TILES * ConfigurationJeu.TAILLE_TUILE / ConfigurationJeu.TAILLE_TUILE;
+        width = ConfigurationJeu.WIDTH_TILES * ConfigurationJeu.TAILLE_TUILE / ConfigurationJeu.TAILLE_TUILE;
         tableau = FXCollections.observableArrayList();
         initTableau();
 
         initTangibilite();
     }
+
+    public static Terrain getInstance(){
+        if(uniqueInstance == null)
+            uniqueInstance = new Terrain();
+        return uniqueInstance;
+
+    }
+
     public void initTableau() {
         tableau.clear();
         int profondeurTerre = 6;

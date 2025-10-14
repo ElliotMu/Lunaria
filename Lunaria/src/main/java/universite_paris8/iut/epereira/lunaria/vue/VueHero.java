@@ -25,8 +25,8 @@ public class VueHero extends VueActeur {
     private Image[] heroJumpFrames;
     private Image[] heroAttackFrames;
 
-    public VueHero(Hero hero, Controleur controleur) {
-        super(hero, controleur); // Appel du constructeur parent
+    public VueHero(Controleur controleur) {
+        super(Hero.getInstance(),controleur); // Appel du constructeur parent
 
         this.idleAnimations = new HashMap<>();
         this.jumpAnimations = new HashMap<>();
@@ -127,15 +127,14 @@ public class VueHero extends VueActeur {
 
         orienterSprite(sprite, vitesseX);
 
-        Hero hero = (Hero) acteur;
         Timeline walkAnimation = animations.get(acteur);
         Timeline idleAnimation = idleAnimations.get(acteur);
         Timeline jumpAnimation = jumpAnimations.get(acteur);
         Timeline attackAnimation = attackAnimations.get(acteur);
         String currentState = animationState.getOrDefault(acteur, "idle");
 
-        boolean isAttacking = hero.getActions().get(6);
-        boolean isJumping = !hero.auSol;
+        boolean isAttacking = Hero.getInstance().getActions().get(6);
+        boolean isJumping = !Hero.getInstance().auSol;
 
         boolean isAttackAnimationPlaying = currentState.equals("attack") &&
                 attackAnimation != null &&
@@ -171,12 +170,11 @@ public class VueHero extends VueActeur {
     }
 
     public void jouerAnimationAttaque() {
-        Hero hero = (Hero) acteur;
-        Timeline attackAnimation = attackAnimations.get(hero);
+        Timeline attackAnimation = attackAnimations.get(Hero.getInstance());
         if (attackAnimation != null) {
             arreterToutesAnimationsHero();
             attackAnimation.play();
-            animationState.put(hero, "attack");
+            animationState.put(Hero.getInstance(),"attack");
         }
     }
 }
