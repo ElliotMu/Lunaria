@@ -105,7 +105,12 @@ public class Environement {
                 int heroX = (int) (acteur.getPosX() / ConfigurationJeu.TAILLE_TUILE);
                 int heroY = (int) (acteur.getPosY() / ConfigurationJeu.TAILLE_TUILE);
 
-                if ((tuileX == heroX - 1 || tuileX == heroX || tuileX == heroX + 1) && (tuileY == heroY - 1 || tuileY == heroY || tuileY == heroY + 1)) {
+                if ((tuileX == heroX - 1
+                        || tuileX == heroX
+                        || tuileX == heroX + 1)
+                        && (tuileY == heroY - 1
+                        || tuileY == heroY
+                        || tuileY == heroY + 1)) {
                     return true;
                 } else {
                     int acteurX = (int) (acteur.getPosX() / ConfigurationJeu.TAILLE_TUILE);

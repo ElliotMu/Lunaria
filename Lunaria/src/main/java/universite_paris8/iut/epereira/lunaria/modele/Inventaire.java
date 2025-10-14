@@ -36,8 +36,9 @@ public class Inventaire {
         if (item == null || !item.isEstStackable()) return -1;
 
         for (int i = 0; i < listeditem.size(); i++) {
-            if (listeditem.get(i) != null && listeditem.get(i).getId()==(item.getId()) &&
-                    quantite[i].getValue() < item.getStackMax()) {
+            if (listeditem.get(i) != null
+                    && listeditem.get(i).getId()==(item.getId())
+                    &&quantite[i].getValue() < item.getStackMax()) {
                 return i;
             }
         }
@@ -54,22 +55,30 @@ public class Inventaire {
                 int caseItem = trouverCaseItem(item);
                 if (caseItem != -1) { //Si l'item est présent dans l'inv
                     this.quantite[caseItem].set(this.quantite[caseItem].getValue() + quantite);
-                } else {
-                    int caseLibre = trouverPremiereCaseVide();
-                    if (caseLibre != -1) {
-                        listeditem.set(caseLibre,item);
-                        this.quantite[caseLibre].setValue(quantite);
-                    }
+                } else {ajouterItemStackable(item, quantite);
                 }
             } else { // si c'est pas stackable
-                int caseLibre = trouverPremiereCaseVide();
-                if (caseLibre != -1) {
-                    listeditem.set(caseLibre,item);
-                    this.quantite[caseLibre].set(1);
-                }
+                ajouterItemNonStackable(item);
             }
         }
     }
+
+    private void ajouterItemStackable(Item item, int quantite) {
+        int caseLibre = trouverPremiereCaseVide();
+        if (caseLibre != -1) {
+            listeditem.set(caseLibre, item);
+            this.quantite[caseLibre].setValue(quantite);
+        }
+    }
+
+    private void ajouterItemNonStackable(Item item) {
+        int caseLibre = trouverPremiereCaseVide();
+        if (caseLibre != -1) {
+            listeditem.set(caseLibre, item);
+            this.quantite[caseLibre].set(1);
+        }
+    }
+
     public void ajouterItem(Item item){
         ajouterItem(item,1);
     }
