@@ -42,7 +42,7 @@ public class Environement {
 
     }
 
-    public Environement getInstanceof(){
+    public static Environement getInstanceof(){
         if (uniqueInstance == null)
             uniqueInstance = new Environement();
         return uniqueInstance;
