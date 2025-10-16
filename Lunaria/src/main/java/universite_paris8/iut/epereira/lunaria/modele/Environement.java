@@ -59,12 +59,6 @@ public class Environement {
         initTest();
     }
 
-    public static Environement getInstanceof(){
-        if (uniqueInstance == null)
-            uniqueInstance = new Environement();
-        return uniqueInstance;
-    }
-
     private void initEnnemieASpawner() {
         EnnemiASpawner.add( new Adepte(1, 1, 1, 50, 0, 0,5));
         EnnemiASpawner.add(new Aigle(1, 1, 1, 50,0,0,5));
