@@ -34,19 +34,29 @@ public class Environement {
     public Environement() {
         width = ConfigurationJeu.WIDTH_TILES * ConfigurationJeu.TAILLE_TUILE;
         height = ConfigurationJeu.HEIGHT_TILES * ConfigurationJeu.TAILLE_TUILE;
-        this.terrain = new Terrain(width / ConfigurationJeu.TAILLE_TUILE, height / ConfigurationJeu.TAILLE_TUILE);
-        this.hero = new Hero(this);
-        hero.initialiserHero();
+        terrain = new Terrain(width / ConfigurationJeu.TAILLE_TUILE, height / ConfigurationJeu.TAILLE_TUILE);
+        hero = new Hero(this);
         pnjs = new ArrayList<>();
         acteurs = new ArrayList<>();
         listeCraft = new ArrayList<>();
+        etatJour =new SimpleBooleanProperty(true);
 
+        InitEverything();
+
+
+    }
+
+    public Environement getInstanceof(){
+        if (uniqueInstance == null)
+            uniqueInstance = new Environement();
+        return uniqueInstance;
+    }
+
+    private void InitEverything() {
         initListeCraft();
         InitActeurs();
         initEnnemieASpawner();
-
-        this.etatJour =new SimpleBooleanProperty(true);
-        this.etatJour.set(true);
+        hero.initialiserHero();
 
         //poser de la terre dans l'inventaire pour tester les fonction de déplacement d'item dans l'inventaire
         //cette ligne peut etre mise en commentaire si les teste sont concluant
@@ -65,16 +75,10 @@ public class Environement {
         listeCraft.add(new CraftHachePierre(this));
         listeCraft.add(new CraftPiochePierre(this));
     }
-
     private void InitActeurs() {
         acteurs.add(new Mouton(20, 1, this, 500, 400));
         acteurs.add(new Aleksa(100, 1, this, 800, 400));
         acteurs.add(hero);
-    }
-    public Environement getInstanceof(){
-        if (uniqueInstance == null)
-            uniqueInstance = new Environement();
-        return uniqueInstance;
     }
 
     public void update() { //faire agir tout le monde et supprimer les morts
@@ -176,7 +180,6 @@ public class Environement {
 
     public void setMarchand(Inventaire marchand) {
         this.marchand = marchand;
-        System.out.println("inv updated");
     }
 
     public boolean verifCasser(int x, int y) {

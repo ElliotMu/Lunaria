@@ -55,27 +55,20 @@ public class Inventaire {
                 int caseItem = trouverCaseItem(item);
                 if (caseItem != -1) { //Si l'item est présent dans l'inv
                     this.quantite[caseItem].set(this.quantite[caseItem].getValue() + quantite);
-                } else {ajouterItemStackable(item, quantite);
+                } else {
+                    ajouterItemDansInv(item, quantite);
                 }
             } else { // si c'est pas stackable
-                ajouterItemNonStackable(item);
+                ajouterItemDansInv(item,1);
             }
         }
     }
 
-    private void ajouterItemStackable(Item item, int quantite) {
+    private void ajouterItemDansInv(Item item, int quantite) {
         int caseLibre = trouverPremiereCaseVide();
         if (caseLibre != -1) {
             listeditem.set(caseLibre, item);
             this.quantite[caseLibre].setValue(quantite);
-        }
-    }
-
-    private void ajouterItemNonStackable(Item item) {
-        int caseLibre = trouverPremiereCaseVide();
-        if (caseLibre != -1) {
-            listeditem.set(caseLibre, item);
-            this.quantite[caseLibre].set(1);
         }
     }
 
