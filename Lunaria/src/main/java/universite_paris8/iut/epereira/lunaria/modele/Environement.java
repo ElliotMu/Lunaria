@@ -32,17 +32,27 @@ public class Environement {
     private Environement() {
         width = ConfigurationJeu.WIDTH_TILES * ConfigurationJeu.TAILLE_TUILE;
         height = ConfigurationJeu.HEIGHT_TILES * ConfigurationJeu.TAILLE_TUILE;
-        Hero.getInstance().initialiserHero();
         pnjs = new ArrayList<>();
         acteurs = new ArrayList<>();
         listeCraft = new ArrayList<>();
+        etatJour =new SimpleBooleanProperty(true);
 
+        InitEverything();
+
+
+    }
+
+    public Environement getInstanceof(){
+        if (uniqueInstance == null)
+            uniqueInstance = new Environement();
+        return uniqueInstance;
+    }
+
+    private void InitEverything() {
         initListeCraft();
         InitActeurs();
         initEnnemieASpawner();
-
-        this.etatJour =new SimpleBooleanProperty(true);
-        this.etatJour.set(true);
+        Hero.getInstance().initialiserHero();
 
         //poser de la terre dans l'inventaire pour tester les fonction de déplacement d'item dans l'inventaire
         //cette ligne peut etre mise en commentaire si les teste sont concluant
@@ -102,7 +112,12 @@ public class Environement {
                 int heroX = (int) (acteur.getPosX() / ConfigurationJeu.TAILLE_TUILE);
                 int heroY = (int) (acteur.getPosY() / ConfigurationJeu.TAILLE_TUILE);
 
-                if ((tuileX == heroX - 1 || tuileX == heroX || tuileX == heroX + 1) && (tuileY == heroY - 1 || tuileY == heroY || tuileY == heroY + 1)) {
+                if ((tuileX == heroX - 1
+                        || tuileX == heroX
+                        || tuileX == heroX + 1)
+                        && (tuileY == heroY - 1
+                        || tuileY == heroY
+                        || tuileY == heroY + 1)) {
                     return true;
                 } else {
                     int acteurX = (int) (acteur.getPosX() / ConfigurationJeu.TAILLE_TUILE);
@@ -160,7 +175,6 @@ public class Environement {
 
     public void setMarchand(Inventaire marchand) {
         this.marchand = marchand;
-        System.out.println("inv updated");
     }
 
     public boolean verifCasser(int x, int y) {

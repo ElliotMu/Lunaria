@@ -139,7 +139,10 @@ public class Terrain {
 
 
     private void creerPochePierreSimple(int centreX, int centreY) {
-        if (centreX < 1 || centreX >= width-1 || centreY < 1 || centreY >= height-1) {
+        if (centreX < 1
+                || centreX >= width-1
+                || centreY < 1
+                || centreY >= height-1) {
             return;
         }
 
