@@ -27,7 +27,7 @@ public class Environement {
     private BooleanProperty etatJour;    //permet de savoir si on est le jour ou la nuit
     //true=jour, false=nuit
     private Inventaire marchand;
-    private ArrayList<Craft> listeCraft;
+    private ArrayList<CraftFactory> listeCraft;
 
     private Environement() {
         width = ConfigurationJeu.WIDTH_TILES * ConfigurationJeu.TAILLE_TUILE;
@@ -66,10 +66,10 @@ public class Environement {
     }
 
     private void initListeCraft() {
-        listeCraft.add(new CraftHacheBois());
-        listeCraft.add(new CraftPiocheBois());
-        listeCraft.add(new CraftHachePierre());
-        listeCraft.add(new CraftPiochePierre());
+        listeCraft.add(new CraftHacheBoisFactory());
+        listeCraft.add(new CraftPiocheBoisFactory());
+        listeCraft.add(new CraftHachePierreFactory());
+        listeCraft.add(new CraftPiochePierreFactory());
     }
 
     private void InitActeurs() {
@@ -151,7 +151,7 @@ public class Environement {
         return width;
     }
 
-    public ArrayList<Craft> getListeCraft() {
+    public ArrayList<CraftFactory> getListeCraft() {
         return listeCraft;
     }
 

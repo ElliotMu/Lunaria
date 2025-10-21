@@ -3,10 +3,10 @@ package universite_paris8.iut.epereira.lunaria.modele;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import universite_paris8.iut.epereira.lunaria.modele.Craft.CraftHacheBois;
-import universite_paris8.iut.epereira.lunaria.modele.Craft.CraftHachePierre;
-import universite_paris8.iut.epereira.lunaria.modele.Craft.CraftPiocheBois;
-import universite_paris8.iut.epereira.lunaria.modele.Craft.CraftPiochePierre;
+import universite_paris8.iut.epereira.lunaria.modele.Craft.CraftHacheBoisFactory;
+import universite_paris8.iut.epereira.lunaria.modele.Craft.CraftHachePierreFactory;
+import universite_paris8.iut.epereira.lunaria.modele.Craft.CraftPiocheBoisFactory;
+import universite_paris8.iut.epereira.lunaria.modele.Craft.CraftPiochePierreFactory;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Pierre;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Planche;
@@ -17,19 +17,19 @@ import static org.junit.Assert.assertTrue;
 
 public class TestJunit {
 
-    CraftPiocheBois craftPiocheBois;
-    CraftHacheBois craftHacheBois;
-    CraftPiochePierre craftPiochePierre;
-    CraftHachePierre craftHachePierre;
+    CraftPiocheBoisFactory craftPiocheBois;
+    CraftHacheBoisFactory craftHacheBois;
+    CraftPiochePierreFactory craftPiochePierre;
+    CraftHachePierreFactory craftHachePierre;
 
     @BeforeEach
     public void setUp() {
         Hero.getInstance().getInv().ajouterItem(new Planche(),10);
         Hero.getInstance().getInv().ajouterItem(new Pierre(),10);
-        craftPiocheBois = new CraftPiocheBois();
-        craftHacheBois = new CraftHacheBois();
-        craftPiochePierre = new CraftPiochePierre();
-        craftHachePierre = new CraftHachePierre();
+        craftPiocheBois = new CraftPiocheBoisFactory();
+        craftHacheBois = new CraftHacheBoisFactory();
+        craftPiochePierre = new CraftPiochePierreFactory();
+        craftHachePierre = new CraftHachePierreFactory();
     }
 
     @Test

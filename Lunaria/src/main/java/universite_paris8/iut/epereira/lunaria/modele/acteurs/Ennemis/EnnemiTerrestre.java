@@ -166,7 +166,7 @@ public abstract class EnnemiTerrestre extends Ennemi {
             }
         }
         return Environement.getInstanceof().getHeight();
-    }
+    }   
 
     @Override
     public void explorerMouvements(Point current, Queue<Point> queue, Set<Point> visited, Map<Point, Point> parent){

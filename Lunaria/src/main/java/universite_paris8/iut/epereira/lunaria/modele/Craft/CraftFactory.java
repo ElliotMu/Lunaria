@@ -1,25 +1,19 @@
 package universite_paris8.iut.epereira.lunaria.modele.Craft;
 
 import javafx.beans.property.IntegerProperty;
-import javafx.scene.Node;
-import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.HBox;
-import universite_paris8.iut.epereira.lunaria.modele.Environement;
 import universite_paris8.iut.epereira.lunaria.modele.Inventaire;
 import universite_paris8.iut.epereira.lunaria.modele.Item;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 
 import java.util.ArrayList;
 
-public abstract class Craft {
+public abstract class CraftFactory {
 
     private ArrayList<Item> recette;
     private ArrayList<Integer> quantite;
     private Item resultat;
 
-    public Craft( Item resultat) {
+    public CraftFactory(Item resultat) {
         this.resultat = resultat;
         recette = new ArrayList<>();
         quantite = new ArrayList<>();
