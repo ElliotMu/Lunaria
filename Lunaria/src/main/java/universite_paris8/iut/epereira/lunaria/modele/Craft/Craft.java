@@ -1,15 +1,12 @@
 package universite_paris8.iut.epereira.lunaria.modele.Craft;
 
 import javafx.beans.property.IntegerProperty;
-import javafx.scene.Node;
-import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.HBox;
-import universite_paris8.iut.epereira.lunaria.modele.Environement;
+import universite_paris8.iut.epereira.lunaria.modele.Craft.OutilsFactory.OutilsFactory;
 import universite_paris8.iut.epereira.lunaria.modele.Inventaire;
 import universite_paris8.iut.epereira.lunaria.modele.Item;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
+import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.BlocFactory.BlocFactory;
+
 
 import java.util.ArrayList;
 
@@ -18,13 +15,14 @@ public abstract class Craft {
     private ArrayList<Item> recette;
     private ArrayList<Integer> quantite;
     private Item resultat;
+    private OutilsFactory outilsFactory;
 
-    public Craft( Item resultat) {
-        this.resultat = resultat;
+    public Craft( OutilsFactory outilsFactory) {
+        this.outilsFactory = outilsFactory;
         recette = new ArrayList<>();
         quantite = new ArrayList<>();
     }
-
+    public abstract Item creerResultat();
 
     public void addItem(Item item, int quantite) {
         recette.add(item);
@@ -111,8 +109,8 @@ public abstract class Craft {
         return quantiteAPrendre;
     }
 
-    public Item getResultat(){
-        return resultat;
+    public OutilsFactory getOutilsFactory() {
+        return outilsFactory;
     }
 
 }
