@@ -90,8 +90,7 @@ public class Controleur implements Initializable {
         tilePaneInventaire.toFront();
         tilePaneCraft.toFront();
 
-        LoadImage imgLoad = new LoadImage();
-        initImgCraft(imgLoad);
+        initImgCraft();
 
 
         // 2. Configuration du terrain (observateur)
@@ -149,13 +148,13 @@ public class Controleur implements Initializable {
         gestionBoucle = new GestionBoucle(this);
     }
 
-    private void initImgCraft(LoadImage imgLoad) {
+    private void initImgCraft() {
         ImageView img1,img2,img3,img4;
 
-        img1 = new ImageView(imgLoad.selectImage(Environement.getInstanceof().getListeCraft().get(0).getResultat()));
-        img2 = new ImageView(imgLoad.selectImage(Environement.getInstanceof().getListeCraft().get(1).getResultat()));
-        img3 = new ImageView(imgLoad.selectImage(Environement.getInstanceof().getListeCraft().get(2).getResultat()));
-        img4 = new ImageView(imgLoad.selectImage(Environement.getInstanceof().getListeCraft().get(3).getResultat()));
+        img1 = new ImageView(LoadImage.selectImage(Environement.getInstanceof().getListeCraft().get(0).getResultat().getId()));
+        img2 = new ImageView(LoadImage.selectImage(Environement.getInstanceof().getListeCraft().get(1).getResultat().getId()));
+        img3 = new ImageView(LoadImage.selectImage(Environement.getInstanceof().getListeCraft().get(2).getResultat().getId()));
+        img4 = new ImageView(LoadImage.selectImage(Environement.getInstanceof().getListeCraft().get(3).getResultat().getId()));
 
         img1.setOnMouseClicked(event -> craftHacheBois());
         img2.setOnMouseClicked(event -> craftPiocheBois());

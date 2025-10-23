@@ -19,7 +19,6 @@ public class GestionInventaire{
 
     private Controleur controleur;
     private boolean isHero;
-    private LoadImage librairiImage;
     private Inventaire inv;
     private boolean cooldownInv;
     private TilePane tilePane;
@@ -36,7 +35,6 @@ public class GestionInventaire{
         isSelectedInHand = 0;
         cooldownInv = true;
         this.isHero = isHero;
-        librairiImage = new LoadImage();
         this.inv = Hero.getInstance().getInv();
         this.tilePane = tilePane;
         initPane();
@@ -65,7 +63,7 @@ public class GestionInventaire{
             labelQuantite.setPrefSize(48,16);
 
 
-            ImageView img = new ImageView(librairiImage.selectImage(inv.getListeditem().get(i)));
+            ImageView img = new ImageView(LoadImage.selectImage(inv.getListeditem().get(i).getId()));
             img.setFitHeight(48);
             img.setFitWidth(48);
             img.setFocusTraversable(true);

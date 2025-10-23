@@ -17,11 +17,9 @@ import universite_paris8.iut.epereira.lunaria.modele.Item;
 
 public class ObsInventaire implements ListChangeListener<Item> {
     private TilePane tilePaneInv;
-    private LoadImage librairiImage;
 
     public ObsInventaire(TilePane tilePaneInv) {
         this.tilePaneInv = tilePaneInv;
-        librairiImage = new LoadImage();
 
     }
 
@@ -35,7 +33,7 @@ public class ObsInventaire implements ListChangeListener<Item> {
 
             VBox vbox = (VBox) tilePaneInv.getChildren().get(change.getFrom());
             ImageView imageView = (ImageView) vbox.getChildren().get(0);
-            imageView.setImage(librairiImage.selectImage(((Item) change.getList().get(change.getFrom()))));
+            imageView.setImage(LoadImage.selectImage(((Item) change.getList().get(change.getFrom())).getId()));
 
         }
     }
