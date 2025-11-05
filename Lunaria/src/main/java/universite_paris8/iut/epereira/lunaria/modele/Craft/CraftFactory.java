@@ -1,6 +1,7 @@
 package universite_paris8.iut.epereira.lunaria.modele.Craft;
 
 import javafx.beans.property.IntegerProperty;
+import universite_paris8.iut.epereira.lunaria.modele.Craft.OutilsFactory.OutilsFactory;
 import universite_paris8.iut.epereira.lunaria.modele.Inventaire;
 import universite_paris8.iut.epereira.lunaria.modele.Item;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
@@ -16,7 +17,7 @@ public abstract class CraftFactory {
     private Item resultat;
     private OutilsFactory outilsFactory;
 
-    public Craft( OutilsFactory outilsFactory) {
+    public CraftFactory( OutilsFactory outilsFactory) {
         this.outilsFactory = outilsFactory;
         recette = new ArrayList<>();
         quantite = new ArrayList<>();
