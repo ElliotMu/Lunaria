@@ -23,6 +23,7 @@ public abstract class Item {
         this.stackMax = 64;
         this.equipe = false;
     }
+    public abstract void utiliser(int tuileX, int tuileY);
 
     // Méthodes dispatch - chaque item redéfinit seulement ce qu'il sait faire
     public boolean peutCasser(int typeBloc) { return false; }

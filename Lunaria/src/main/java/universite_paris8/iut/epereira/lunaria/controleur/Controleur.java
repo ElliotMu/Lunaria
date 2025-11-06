@@ -151,10 +151,10 @@ public class Controleur implements Initializable {
     private void initImgCraft() {
         ImageView img1,img2,img3,img4;
 
-        img1 = new ImageView(LoadImage.selectImage(Environement.getInstanceof().getListeCraft().get(0).getResultat().getId()));
-        img2 = new ImageView(LoadImage.selectImage(Environement.getInstanceof().getListeCraft().get(1).getResultat().getId()));
-        img3 = new ImageView(LoadImage.selectImage(Environement.getInstanceof().getListeCraft().get(2).getResultat().getId()));
-        img4 = new ImageView(LoadImage.selectImage(Environement.getInstanceof().getListeCraft().get(3).getResultat().getId()));
+        img1 = new ImageView(LoadImage.selectImage(Environement.getInstanceof().getListeCraft().get(0).creerResultat().getId()));
+        img2 = new ImageView(LoadImage.selectImage(Environement.getInstanceof().getListeCraft().get(1).creerResultat().getId()));
+        img3 = new ImageView(LoadImage.selectImage(Environement.getInstanceof().getListeCraft().get(2).creerResultat().getId()));
+        img4 = new ImageView(LoadImage.selectImage(Environement.getInstanceof().getListeCraft().get(3).creerResultat().getId()));
 
         img1.setOnMouseClicked(event -> craftHacheBois());
         img2.setOnMouseClicked(event -> craftPiocheBois());

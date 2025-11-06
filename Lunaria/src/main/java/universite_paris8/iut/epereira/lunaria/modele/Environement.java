@@ -208,7 +208,7 @@ public class Environement {
                     int typeBloc = Terrain.getInstance().getTableau().get(Terrain.getInstance().getPos(tuileX, tuileY));
 
                     if (Hero.getInstance().getInv().getItemEquipeSousFormeItem().peutEtrePlaceSur(typeBloc)) {
-                        Hero.getInstance().placerBloc(tuileX, tuileY);
+                        Hero.getInstance().action(tuileX, tuileY);
                         return true;
                     }
                 }
