@@ -11,10 +11,21 @@ public abstract class Outil extends Item {
     }
 
     public void utiliser(int tuileX, int tuileY) {
-        if (Environement.getInstanceof().verifCasser(tuileX, tuileY)) {// a deplacer dans pioche dans la fonction utiliser
+        if (verifCasser(tuileX, tuileY)) {// a deplacer dans pioche dans la fonction utiliser
             if (Hero.getInstance().estDansRange(tuileX, tuileY)) {
                 Hero.getInstance().casserBloc(Terrain.getInstance().getTableau(), tuileX, tuileY);
             }
         }
     }
+    public boolean verifCasser(int x, int y) {
+        Item itemEquipe = Hero.getInstance().getInv().getItemEquipeSousFormeItem();
+
+        if (itemEquipe == null) {
+            return false;
+        }
+
+        int typeBloc = Terrain.getInstance().getTableau().get(Terrain.getInstance().getPos(x, y));
+        return itemEquipe.peutCasser(typeBloc);
+    }
+    public abstract boolean peutCasser(int typeBloc);
 }
