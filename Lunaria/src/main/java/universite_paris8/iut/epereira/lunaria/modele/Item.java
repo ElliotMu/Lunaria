@@ -1,24 +1,17 @@
 package universite_paris8.iut.epereira.lunaria.modele;
 
-import universite_paris8.iut.epereira.lunaria.modele.Acteur;
-import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
-
 public abstract class Item {
     protected String nom;
     protected String description;
-    protected boolean destructible;
     protected int id;
-    protected boolean consommableUneSeuleFois;
     protected boolean estStackable;
     protected int stackMax;
     protected boolean equipe;
 
-    public Item(String nom, String description, boolean destructible, int id, boolean consommableUneSeuleFois) {
+    public Item(String nom, String description, int id) {
         this.nom = nom;
         this.description = description;
-        this.destructible = destructible;
         this.id = id;
-        this.consommableUneSeuleFois = consommableUneSeuleFois;
         this.estStackable = true;
         this.stackMax = 64;
         this.equipe = false;

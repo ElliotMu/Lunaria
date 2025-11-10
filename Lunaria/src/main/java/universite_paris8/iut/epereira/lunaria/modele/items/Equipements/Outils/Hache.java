@@ -6,8 +6,7 @@ import universite_paris8.iut.epereira.lunaria.modele.Item;
 
 public abstract class Hache extends Item  {
     public Hache(String nom, int id) {
-        super(nom, "Une hache permet de couper du bois",
-                false, id, false);
+        super(nom, "Une hache permet de couper du bois",id);
     }
 
     @Override

@@ -6,7 +6,7 @@ import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Interface
 
 public class ViandeDeMouton extends Item implements Consommable {
     public ViandeDeMouton() {
-        super("Viande Halal", "Traditionelle", false, 40, true);
+        super("Viande Halal", "Traditionelle", 40);
     }
 
     @Override

@@ -5,7 +5,7 @@ import universite_paris8.iut.epereira.lunaria.modele.Item;
 
 public abstract class Pioche extends Item {
     public Pioche(String nom, int id ) {
-        super(nom, "permet de casser la pierre et la terre", false, id, false);
+        super(nom, "permet de casser la pierre et la terre", id);
     }
 
     @Override

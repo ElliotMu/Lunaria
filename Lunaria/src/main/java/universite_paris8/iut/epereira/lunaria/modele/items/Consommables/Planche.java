@@ -7,7 +7,7 @@ import universite_paris8.iut.epereira.lunaria.modele.Item;
 
 public class Planche extends Item {
     public Planche() {
-        super("Planche en bois", "Matériau de construction", false, 15, false);
+        super("Planche en bois", "Matériau de construction", 15);
     }
 
     @Override

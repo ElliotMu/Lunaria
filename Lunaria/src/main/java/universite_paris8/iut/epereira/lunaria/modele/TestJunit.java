@@ -65,7 +65,7 @@ public class TestJunit {
 
         Item item = craftHacheBois.crafting();
 
-        assertTrue(item.getId() == craftHacheBois.getResultat().getId());
+        assertTrue(item.getId() == craftHacheBois.creerResultat().getId());
 
         //verifie que 30 planche on étét pris et que les 64 pierre n'ont oas été toucher
         assertTrue(Hero.getInstance().getInv().getQuantite()[0].getValue() == 34);
@@ -76,7 +76,7 @@ public class TestJunit {
 
         Item item1 = craftHachePierre.crafting();
 
-        assertTrue(item1.getId() == craftHachePierre.getResultat().getId());
+        assertTrue(item1.getId() == craftHachePierre.creerResultat().getId());
 
         //verifie que les quantite prise sont les bonnes
         assertTrue(Hero.getInstance().getInv().getQuantite()[0].getValue() == 54);
@@ -128,7 +128,7 @@ public class TestJunit {
 
         assertTrue(Hero.getInstance().getInv().getListeditem().get(0) == null);
         assertTrue(Hero.getInstance().getInv().getListeditem().get(5) == null);
-        assertTrue(Hero.getInstance().getInv().getListeditem().get(7).getId() == craftHacheBois.getResultat().getId());
+        assertTrue(Hero.getInstance().getInv().getListeditem().get(7).getId() == craftHacheBois.creerResultat().getId());
 
         assertTrue(Hero.getInstance().getInv().getQuantite()[0].getValue() == 0);
         assertTrue(Hero.getInstance().getInv().getQuantite()[5].getValue() == 0);

@@ -7,7 +7,7 @@ import universite_paris8.iut.epereira.lunaria.modele.Item;
 
 public class Pierre extends Item  {
     public Pierre() {
-        super("Pierre", "Bloc de pierre",true,4,true);
+        super("Pierre", "Bloc de pierre", 4);
     }
     @Override
     public boolean peutEtrePlaceSur(int typeBloc) {

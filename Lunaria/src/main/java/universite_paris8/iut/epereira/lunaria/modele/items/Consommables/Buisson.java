@@ -7,7 +7,7 @@ import universite_paris8.iut.epereira.lunaria.modele.Item;
 
 public class Buisson extends Item  {
     public Buisson() {
-        super("Buisson", "petit buisson",true,3,true);
+        super("Buisson", "petit buisson", 3);
     }
     @Override
     public boolean peutEtrePlaceSur(int typeBloc) {

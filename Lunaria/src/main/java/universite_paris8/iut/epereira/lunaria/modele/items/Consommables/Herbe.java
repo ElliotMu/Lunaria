@@ -7,7 +7,7 @@ import universite_paris8.iut.epereira.lunaria.modele.Item;
 
 public class Herbe extends Item  {
     public Herbe() {
-        super("Herbe", "Bloc de terre recouvert d'herbe",true,2,true);
+        super("Herbe", "Bloc de terre recouvert d'herbe", 2);
     }
     @Override
     public boolean peutEtrePlaceSur(int typeBloc) {
