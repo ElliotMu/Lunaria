@@ -4,19 +4,22 @@ import universite_paris8.iut.epereira.lunaria.modele.Item;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Interfaces.Consommable;
 
-public class ViandeDeMouton extends Item implements Consommable {
+public class ViandeDeMouton extends  Consommable {
     public ViandeDeMouton() {
         super("Viande Halal", "Traditionelle", 40);
     }
-
     @Override
-    public void consommer() {
+    public void utiliser(int tuileX, int tuileY) {
         Hero.getInstance().restaurerFaim(getValeurNutritive());
-        System.out.println("Vous avez mangé de la viande de mouton !");
+        int placeItem=Hero.getInstance().getInv().getItemEquipe();
+        Hero.getInstance().getInv().retirerItem(placeItem,1);
     }
-
     @Override
     public int getValeurNutritive() {
         return 30;
+    }
+    @Override
+    public int getValeurGuerison() {
+        return 0;
     }
 }

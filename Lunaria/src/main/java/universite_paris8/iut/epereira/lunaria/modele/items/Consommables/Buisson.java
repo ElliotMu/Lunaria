@@ -9,6 +9,11 @@ public class Buisson extends Item  {
     public Buisson() {
         super("Buisson", "petit buisson", 3);
     }
+
+    @Override
+    public void utiliser(int tuileX, int tuileY) {
+    }
+
     @Override
     public boolean peutEtrePlaceSur(int typeBloc) {
         return typeBloc == 0;

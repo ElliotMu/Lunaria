@@ -171,17 +171,6 @@ public class Environement {
         this.marchand = marchand;
     }
 
-    public boolean verifCasser(int x, int y) {
-        Item itemEquipe = Hero.getInstance().getInv().getItemEquipeSousFormeItem();
-
-        if (itemEquipe == null) {
-            return false;
-        }
-
-        int typeBloc = Terrain.getInstance().getTableau().get(Terrain.getInstance().getPos(x, y));
-        return itemEquipe.peutCasser(typeBloc);
-    }
-
     public void changerEtatJour() {
         if (etatJour.getValue())
             etatJour.set(false);
@@ -208,7 +197,7 @@ public class Environement {
                     int typeBloc = Terrain.getInstance().getTableau().get(Terrain.getInstance().getPos(tuileX, tuileY));
 
                     if (Hero.getInstance().getInv().getItemEquipeSousFormeItem().peutEtrePlaceSur(typeBloc)) {
-                        Hero.getInstance().placerBloc(tuileX, tuileY);
+                        Hero.getInstance().action(tuileX, tuileY);
                         return true;
                     }
                 }

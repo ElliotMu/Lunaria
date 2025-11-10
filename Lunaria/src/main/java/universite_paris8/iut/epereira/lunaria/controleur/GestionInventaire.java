@@ -63,8 +63,7 @@ public class GestionInventaire{
             labelQuantite.setPrefSize(48,16);
 
 
-            int id = inv.getListeditem().get(i) != null? inv.getListeditem().get(i).getId() : 0;
-
+            int id = inv.getListeditem().get(i) !=null ?inv.getListeditem().get(i).getId() : 0;
             ImageView img = new ImageView(LoadImage.selectImage(id));
             img.setFitHeight(48);
             img.setFitWidth(48);

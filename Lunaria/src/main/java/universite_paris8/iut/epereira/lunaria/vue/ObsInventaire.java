@@ -33,7 +33,9 @@ public class ObsInventaire implements ListChangeListener<Item> {
 
             VBox vbox = (VBox) tilePaneInv.getChildren().get(change.getFrom());
             ImageView imageView = (ImageView) vbox.getChildren().get(0);
-            imageView.setImage(LoadImage.selectImage(((Item) change.getList().get(change.getFrom())).getId()));
+            Item item = (Item) change.getList().get(change.getFrom());
+            int id = item != null ? item.getId() : 0;
+            imageView.setImage(LoadImage.selectImage(id));
 
         }
     }

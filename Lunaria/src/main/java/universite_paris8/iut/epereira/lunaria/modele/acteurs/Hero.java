@@ -43,7 +43,7 @@ public class Hero extends Acteur {
     }
 
     public static Hero getInstance() {
-        if(uniqueInstance==null)    
+        if(uniqueInstance==null)
             uniqueInstance= new Hero();
         return uniqueInstance;
     }
@@ -85,26 +85,20 @@ public class Hero extends Acteur {
         deplacement();
     }
 
-    public void action(ObservableList<Integer> terrain,int tuileX, int tuileY, double dernierePosX, double dernierePosY){
+    public void action(int tuileX, int tuileY){
         Item itemEquipe = inv.getItemEquipeSousFormeItem();
         if (itemEquipe == null) {
-            return;
         }
-        if (Environement.getInstanceof().verifCasser(tuileX,tuileY)) {
-            if(estDansRange(tuileX, tuileY)) {
-                casserBloc(terrain, tuileX, tuileY);
-            }
-        } else {
-            if (verifAttaque()){
-                    executerAttaque();
-            }
+        else{
+            itemEquipe.utiliser(tuileX, tuileY);
         }
     }
+
     public boolean peutAttaquer() {
         return !attackOnCooldown;
     }
 
-    public boolean executerAttaque() {
+    public boolean executerAttaque() { // a deplacer dans la classe eppee
         if (!peutAttaquer()) {
             return false;
         }
@@ -247,38 +241,39 @@ public class Hero extends Acteur {
         int totalItem = getInv().compterItem(itemRecolte.getNom());
 
     }
-    public void placerBloc(int tuileX, int tuileY) {
-        if (Environement.getInstanceof().estPositionOccupeeParActeur(tuileX, tuileY)) {
-            System.out.println("Impossible de placer un bloc sur un acteur !");
-        } else {
-            int positionEquipe = getInv().getItemEquipe();
+//    public void placerBloc(int tuileX, int tuileY) {
+//        if (Environement.getInstanceof().estPositionOccupeeParActeur(tuileX, tuileY)) {
+//            System.out.println("Impossible de placer un bloc sur un acteur !");
+//        } else {
+//            int positionEquipe = getInv().getItemEquipe();
+//
+//            if (positionEquipe != -1) {
+//                Item item = getInv().getListeditem().get(positionEquipe);
+//                int typeBloc = Terrain.getInstance().getTableau().get(Terrain.getInstance().getPos(tuileX, tuileY));
+//
+//                // Vérification que l'item existe et peut être placé
+//                if (item != null && item.peutEtrePlaceSur(typeBloc)) { // ✅ Correction ici
+//                    // Placer le bloc sur le terrain
+//                    Terrain.getInstance().changerTuile(item.getId(), tuileX, tuileY);
+//
+//                    // Retirer un item de l'inventaire
+//                    getInv().retirerItem(positionEquipe, 1);
+//                }
+//            }
+//        }
+//    }
 
-            if (positionEquipe != -1) {
-                Item item = getInv().getListeditem().get(positionEquipe);
-                int typeBloc = Terrain.getInstance().getTableau().get(Terrain.getInstance().getPos(tuileX, tuileY));
+//    public boolean consommerItem(Item itemEquipe) {
+//        if (itemEquipe instanceof Consommable) {
+//            Consommable consommable = (Consommable) itemEquipe;
+//            consommable.consommer();
+//            // Retirer l'item de l'inventaire
+//            int positionEquipe = inv.getItemEquipe();
+//            return true;
+//        }
+//        return false;
+//    }
 
-                // Vérification que l'item existe et peut être placé
-                if (item != null && item.peutEtrePlaceSur(typeBloc)) { // ✅ Correction ici
-                    // Placer le bloc sur le terrain
-                    Terrain.getInstance().changerTuile(item.getId(), tuileX, tuileY);
-
-                    // Retirer un item de l'inventaire
-                    getInv().retirerItem(positionEquipe, 1);
-                }
-            }
-        }
-    }
-
-    public boolean consommerItem(Item itemEquipe) {
-        if (itemEquipe instanceof Consommable) {
-            Consommable consommable = (Consommable) itemEquipe;
-            consommable.consommer();
-            // Retirer l'item de l'inventaire
-            int positionEquipe = inv.getItemEquipe();
-            return true;
-        }
-        return false;
-    }
 
     public void saciete(){
         compteurFaim++;

@@ -1,9 +1,9 @@
 package universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outils;
 
-import universite_paris8.iut.epereira.lunaria.modele.Item;
+import universite_paris8.iut.epereira.lunaria.modele.items.Equipements.Outil;
 //id:0-19 = blocs, 20-29 =armes, 30-39=outils
 
-public abstract class Pioche extends Item {
+public abstract class Pioche extends Outil {
     public Pioche(String nom, int id ) {
         super(nom, "permet de casser la pierre et la terre", id);
     }

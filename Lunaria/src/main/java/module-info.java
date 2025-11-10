@@ -3,7 +3,7 @@ module universite_paris8.iut.epereira.lunaria {
     requires javafx.fxml;
     requires javafx.base;
     requires javafx.graphics;
-    requires jdk.unsupported.desktop;
+    requires java.desktop;
     requires org.junit.jupiter.api;
     requires junit;
 

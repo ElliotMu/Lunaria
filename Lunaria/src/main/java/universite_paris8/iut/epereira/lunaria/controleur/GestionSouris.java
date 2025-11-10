@@ -116,7 +116,7 @@ public class GestionSouris {
     }
 
     private void gererClicGauche(ObservableList<Integer> terrain, int tuileX, int tuileY) {
-        Hero.getInstance().action(terrain, tuileX, tuileY, dernierePosX, dernierePosY);
+        Hero.getInstance().action( tuileX, tuileY);
 
     }
 
@@ -124,7 +124,7 @@ public class GestionSouris {
         Item itemEquipe=Hero.getInstance().getInv().getItemEquipeSousFormeItem();
         if(Environement.getInstanceof().placerBloc(tuileX,tuileY, itemEquipe))
             controleur.getGestionInventaire().mettreAJourAffichage();
-        if(Hero.getInstance().consommerItem(itemEquipe))
-            controleur.getGestionInventaire().mettreAJourAffichage();
+        //if(Hero.getInstance().consommerItem(itemEquipe))
+        //   controleur.getGestionInventaire().mettreAJourAffichage();
     }
 }
