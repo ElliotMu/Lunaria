@@ -19,10 +19,19 @@ import java.util.ArrayList;
 
 public class Hero extends Acteur {
     static private Hero uniqueInstance = null;
-    private Inventaire inv;
-    private ArrayList<Boolean> actions;
-    private boolean haut = false, bas = false, droite = false, gauche = false, inventaire = false, pause = false, attaque = false, interraction = false;
-    private int range, degat, faim;
+    private final Inventaire inv;
+    private final ArrayList<Boolean> actions;
+    private boolean haut = false;
+    private final boolean bas = false;
+    private boolean droite = false;
+    private boolean gauche = false;
+    private final boolean inventaire = false;
+    private final boolean pause = false;
+    private final boolean attaque = false;
+    private final boolean interraction = false;
+    private final int range;
+    private final int degat;
+    private int faim;
     private int compteurFaim = 0;
     private int compteurRegen = 0;
     private final int INTERVALLE_REGEN = 250;
@@ -411,7 +420,7 @@ public class Hero extends Acteur {
 
         if (sourisVide() && quantiteIndex.getValue() > 1 && item != null) {
             setSouris(item);
-            setQuantiteItem((int) Math.floorDiv(quantiteIndex.getValue(), 2) + Math.floorMod(quantiteIndex.getValue(), 2));
+            setQuantiteItem(Math.floorDiv(quantiteIndex.getValue(), 2) + Math.floorMod(quantiteIndex.getValue(), 2));
             quantiteIndex.set(Math.floorDiv(quantiteIndex.getValue(), 2));
         } else if (quantiteIndex.getValue() == 1) {
             clickPrimaire(index);

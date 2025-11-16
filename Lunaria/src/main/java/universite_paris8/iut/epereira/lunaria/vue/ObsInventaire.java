@@ -16,7 +16,7 @@ import universite_paris8.iut.epereira.lunaria.modele.Item;
 
 
 public class ObsInventaire implements ListChangeListener<Item> {
-    private TilePane tilePaneInv;
+    private final TilePane tilePaneInv;
 
     public ObsInventaire(TilePane tilePaneInv) {
         this.tilePaneInv = tilePaneInv;

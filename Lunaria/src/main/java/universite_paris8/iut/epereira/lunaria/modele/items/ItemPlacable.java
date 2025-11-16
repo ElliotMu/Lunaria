@@ -6,8 +6,8 @@ import universite_paris8.iut.epereira.lunaria.modele.Terrain;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 
 public class ItemPlacable extends Item {
-    public ItemPlacable(String nom, String description, boolean destructible, int id, boolean consommableUneSeuleFois) {
-        super(nom, description, destructible, id, consommableUneSeuleFois);
+    public ItemPlacable(String nom, String description, int id) {
+        super(nom, description, id);
     }
 
     @Override

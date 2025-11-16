@@ -147,11 +147,7 @@ public abstract class EnnemiTerrestre extends Ennemi {
         int nextX = (int) (getPosX() / ConfigurationJeu.TAILLE_TUILE) + direction;
 
         // Si il y a un mur devant et qu'on est au sol, sauter
-        if (Terrain.getInstance().estTangible(nextX, currentTileY)) {
-            return true;
-        }
-
-        return false;
+        return Terrain.getInstance().estTangible(nextX, currentTileY);
     }
 
 

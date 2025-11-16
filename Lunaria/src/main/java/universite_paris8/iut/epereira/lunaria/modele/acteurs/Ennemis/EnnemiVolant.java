@@ -11,8 +11,8 @@ import java.util.Set;
 import static universite_paris8.iut.epereira.lunaria.modele.ConfigurationJeu.rdm;
 
 public abstract class EnnemiVolant extends Ennemi {
-    private double altitudeCible = 120; // position centrale pour oscillation
-    private double amplitudeVol = 100; // variation maximale autour de la position centrale
+    private final double altitudeCible = 120; // position centrale pour oscillation
+    private final double amplitudeVol = 100; // variation maximale autour de la position centrale
 
 
     public EnnemiVolant(int pv, int v, int degats, int range, double x, double y, int cooldown) {

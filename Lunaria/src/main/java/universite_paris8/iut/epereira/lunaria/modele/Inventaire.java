@@ -6,9 +6,9 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class Inventaire {
-    private ObservableList<Item> listeditem;
-    private IntegerProperty[] quantite; // Quantité pour chaque slot
-    private int taille;
+    private final ObservableList<Item> listeditem;
+    private final IntegerProperty[] quantite; // Quantité pour chaque slot
+    private final int taille;
 
     public Inventaire(int taille) {
         this.taille = taille;

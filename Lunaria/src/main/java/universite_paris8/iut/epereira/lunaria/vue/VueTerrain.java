@@ -8,7 +8,7 @@ import universite_paris8.iut.epereira.lunaria.modele.Terrain;
 
 
 public class VueTerrain {
-    private Controleur controleur;
+    private final Controleur controleur;
 
 
     public VueTerrain(Controleur controleur) {

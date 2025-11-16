@@ -15,9 +15,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class VueHero extends VueActeur {
-    private Map<Acteur, Timeline> idleAnimations;
-    private Map<Acteur, Timeline> jumpAnimations;
-    private Map<Acteur, Timeline> attackAnimations;
+    private final Map<Acteur, Timeline> idleAnimations;
+    private final Map<Acteur, Timeline> jumpAnimations;
+    private final Map<Acteur, Timeline> attackAnimations;
 
     // Images spécifiques au héros
     private Image[] heroFrames;
@@ -146,7 +146,6 @@ public class VueHero extends VueActeur {
             attackAnimation.play();
             animationState.put(acteur, "attack");
         } else if (isAttackAnimationPlaying) {
-            return;
         } else if (isJumping && !currentState.equals("jump")) {
             arreterToutesAnimationsHero();
             jumpAnimation.play();

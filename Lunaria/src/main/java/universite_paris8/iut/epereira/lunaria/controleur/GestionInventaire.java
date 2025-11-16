@@ -17,11 +17,11 @@ import universite_paris8.iut.epereira.lunaria.vue.ObsInventaire;
 
 public class GestionInventaire{
 
-    private Controleur controleur;
-    private boolean isHero;
-    private Inventaire inv;
+    private final Controleur controleur;
+    private final boolean isHero;
+    private final Inventaire inv;
     private boolean cooldownInv;
-    private TilePane tilePane;
+    private final TilePane tilePane;
 
     //garde quel slot de l'inventaire est selectioné
     private int isSelectedInHand;

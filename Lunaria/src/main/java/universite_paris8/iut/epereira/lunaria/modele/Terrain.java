@@ -6,9 +6,9 @@ import javafx.collections.ObservableList;
 
 public class Terrain {
     private static Terrain uniqueInstance = null;
-    private int width;
-    private int height;
-    private ObservableList<Integer> tableau;
+    private final int width;
+    private final int height;
+    private final ObservableList<Integer> tableau;
     private boolean[][] tangibilite;
 
     private static final int[] TUILES_NON_TANGIBLES = {0, 3, 5,7};
@@ -259,9 +259,7 @@ public class Terrain {
             double distY = Math.abs(centreY - tuileCentreY);
 
             // Test de collision avec une petite marge de tolérance
-            if (distX < (ConfigurationJeu.TAILLE_TUILE / 2 + rayon - 2) && distY < (ConfigurationJeu.TAILLE_TUILE / 2 + rayon - 2)) {
-                return true;
-            }
+            return distX < (ConfigurationJeu.TAILLE_TUILE / 2 + rayon - 2) && distY < (ConfigurationJeu.TAILLE_TUILE / 2 + rayon - 2);
         }
         return false;
     }

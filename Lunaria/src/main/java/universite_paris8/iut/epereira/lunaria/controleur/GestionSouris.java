@@ -8,7 +8,7 @@ import universite_paris8.iut.epereira.lunaria.modele.*;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 
 public class GestionSouris {
-    private Controleur controleur;
+    private final Controleur controleur;
     public double dernierePosX = -1;
     public double dernierePosY = -1;
     public Rectangle tuileSurbrillance;
@@ -105,22 +105,22 @@ public class GestionSouris {
                     tuileY >= 0 && tuileY < Terrain.getInstance().getHeight()) {
 
                 if (mouseEvent.getButton() == MouseButton.PRIMARY) {
-                    gererClicGauche(Terrain.getInstance().getTableau(), tuileX, tuileY);
+                    gererClicGauche( tuileX, tuileY);
                 }
 
                 if (mouseEvent.getButton() == MouseButton.SECONDARY) {
-                    gererClicDroit(Terrain.getInstance().getTableau(), tuileX, tuileY);
+                    gererClicDroit(tuileX, tuileY);
                 }
             }
         }
     }
 
-    private void gererClicGauche(ObservableList<Integer> terrain, int tuileX, int tuileY) {
+    private void gererClicGauche(int tuileX, int tuileY) {
         Hero.getInstance().action( tuileX, tuileY);
 
     }
 
-    private void gererClicDroit(ObservableList<Integer> terrain, int tuileX, int tuileY) {
+    private void gererClicDroit( int tuileX, int tuileY) {
         Item itemEquipe=Hero.getInstance().getInv().getItemEquipeSousFormeItem();
         if(Environement.getInstanceof().placerBloc(tuileX,tuileY, itemEquipe))
             controleur.getGestionInventaire().mettreAJourAffichage();

@@ -11,8 +11,7 @@ import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Pierre;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Planche;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.*;
 
 
 public class TestJunit {
@@ -36,9 +35,9 @@ public class TestJunit {
     public final void CraftInitInventaireTest(){
 
         Inventaire inv = Hero.getInstance().getInv();
-        assertTrue(inv.getListeditem().get(2).getId() == 3 );
-        assertTrue(inv.getQuantite()[0].getValue() == 49);
-        assertTrue(39 == inv.getQuantite()[1].getValue());
+        assertEquals(3, inv.getListeditem().get(2).getId());
+        assertEquals(49, (int) inv.getQuantite()[0].getValue());
+        assertEquals(39, (int) inv.getQuantite()[1].getValue());
 
     }
 
@@ -65,22 +64,22 @@ public class TestJunit {
 
         Item item = craftHacheBois.crafting();
 
-        assertTrue(item.getId() == craftHacheBois.creerResultat().getId());
+        assertEquals(item.getId(), craftHacheBois.creerResultat().getId());
 
         //verifie que 30 planche on étét pris et que les 64 pierre n'ont oas été toucher
-        assertTrue(Hero.getInstance().getInv().getQuantite()[0].getValue() == 34);
-        assertTrue(Hero.getInstance().getInv().getQuantite()[1].getValue() == 64);
+        assertEquals(34, (int) Hero.getInstance().getInv().getQuantite()[0].getValue());
+        assertEquals(64, (int) Hero.getInstance().getInv().getQuantite()[1].getValue());
 
         //remet les planche a 64
         Hero.getInstance().getInv().getQuantite()[0].setValue(64);
 
         Item item1 = craftHachePierre.crafting();
 
-        assertTrue(item1.getId() == craftHachePierre.creerResultat().getId());
+        assertEquals(item1.getId(), craftHachePierre.creerResultat().getId());
 
         //verifie que les quantite prise sont les bonnes
-        assertTrue(Hero.getInstance().getInv().getQuantite()[0].getValue() == 54);
-        assertTrue(Hero.getInstance().getInv().getQuantite()[1].getValue() == 34);
+        assertEquals(54, (int) Hero.getInstance().getInv().getQuantite()[0].getValue());
+        assertEquals(34, (int) Hero.getInstance().getInv().getQuantite()[1].getValue());
 
 
     }
@@ -93,8 +92,8 @@ public class TestJunit {
 
         //on verifie que toute les planche sont partie et que l'inventaire est redevenue vide de planche
         craftHacheBois.crafting();
-        assertTrue(Hero.getInstance().getInv().getQuantite()[0].getValue() == 0);
-        assertTrue(Hero.getInstance().getInv().getListeditem().get(0) == null);
+        assertEquals(0, (int) Hero.getInstance().getInv().getQuantite()[0].getValue());
+        assertNull(Hero.getInstance().getInv().getListeditem().get(0));
 
         //renitialise pour faire le teste avec une hache en pierre
         Hero.getInstance().getInv().getListeditem().set(0,new Planche());
@@ -105,11 +104,11 @@ public class TestJunit {
         craftHachePierre.crafting();
 
         //on verifie que chaque materiaux sont partie
-        assertTrue(Hero.getInstance().getInv().getListeditem().get(0) == null );
-        assertTrue(Hero.getInstance().getInv().getQuantite()[0].getValue() == 0);
+        assertNull(Hero.getInstance().getInv().getListeditem().get(0));
+        assertEquals(0, (int) Hero.getInstance().getInv().getQuantite()[0].getValue());
 
-        assertTrue(Hero.getInstance().getInv().getListeditem().get(1) == null);
-        assertTrue(Hero.getInstance().getInv().getQuantite()[1].getValue() == 0);
+        assertNull(Hero.getInstance().getInv().getListeditem().get(1));
+        assertEquals(0, (int) Hero.getInstance().getInv().getQuantite()[1].getValue());
 
     }
 
@@ -126,13 +125,13 @@ public class TestJunit {
 
         craftHacheBois.crafting();
 
-        assertTrue(Hero.getInstance().getInv().getListeditem().get(0) == null);
-        assertTrue(Hero.getInstance().getInv().getListeditem().get(5) == null);
-        assertTrue(Hero.getInstance().getInv().getListeditem().get(7).getId() == craftHacheBois.creerResultat().getId());
+        assertNull(Hero.getInstance().getInv().getListeditem().get(0));
+        assertNull(Hero.getInstance().getInv().getListeditem().get(5));
+        assertEquals(Hero.getInstance().getInv().getListeditem().get(7).getId(), craftHacheBois.creerResultat().getId());
 
-        assertTrue(Hero.getInstance().getInv().getQuantite()[0].getValue() == 0);
-        assertTrue(Hero.getInstance().getInv().getQuantite()[5].getValue() == 0);
-        assertTrue(Hero.getInstance().getInv().getQuantite()[7].getValue() == 10);
+        assertEquals(0, (int) Hero.getInstance().getInv().getQuantite()[0].getValue());
+        assertEquals(0, (int) Hero.getInstance().getInv().getQuantite()[5].getValue());
+        assertEquals(10, (int) Hero.getInstance().getInv().getQuantite()[7].getValue());
 
     }
 

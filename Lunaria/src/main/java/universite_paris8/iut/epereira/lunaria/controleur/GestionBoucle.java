@@ -13,7 +13,7 @@ import universite_paris8.iut.epereira.lunaria.vue.VueActeurFactory;
 import java.util.List;
 
 public class GestionBoucle {
-    private Controleur controleur;
+    private final Controleur controleur;
     //game loop
     private Timeline gameLoop;
 

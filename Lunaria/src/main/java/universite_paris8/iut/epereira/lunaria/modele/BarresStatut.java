@@ -20,10 +20,10 @@ public class BarresStatut extends Pane {
         private Rectangle barreFond;
         private Rectangle barreValeur;
         private Text label;
-        private int valeurMax;
+        private final int valeurMax;
         private int valeurActuelle;
-        private Color couleurPrincipale;
-        private String nom;
+        private final Color couleurPrincipale;
+        private final String nom;
 
 
         public BarreIndividuelle(String nom, int valeurMax, int largeur, int hauteur, Color couleurPrincipale) {
@@ -110,8 +110,8 @@ public class BarresStatut extends Pane {
         }
     }
     // Les deux barres
-    private BarreIndividuelle barreVie;
-    private BarreIndividuelle barreFaim;
+    private final BarreIndividuelle barreVie;
+    private final BarreIndividuelle barreFaim;
 
     public BarresStatut(int faimMax, int largeur, int hauteurBarre) {
         VBox container = new VBox(10); // Espacement de 10 pixels entre les barres

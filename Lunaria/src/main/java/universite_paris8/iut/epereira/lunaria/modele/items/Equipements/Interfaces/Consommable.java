@@ -5,8 +5,8 @@ import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 
 public abstract class Consommable extends Item {
 
-    public Consommable(String nom, String description, boolean destructible, int id, boolean consommableUneSeuleFois) {
-        super(nom, description, destructible, id, consommableUneSeuleFois);
+    public Consommable(String nom, String description, int id) {
+        super(nom, description, id);
     }
 
     public abstract void utiliser(int tuileX, int tuileY);

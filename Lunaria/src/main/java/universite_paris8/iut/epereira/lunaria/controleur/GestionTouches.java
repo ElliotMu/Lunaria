@@ -6,7 +6,7 @@ import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.mobPassif.PNJ;
 
 public class GestionTouches {
-    private Controleur controleur;
+    private final Controleur controleur;
 
     public GestionTouches(Controleur controleur) {
         this.controleur = controleur;

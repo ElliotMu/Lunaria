@@ -17,7 +17,7 @@ import static universite_paris8.iut.epereira.lunaria.modele.ConfigurationJeu.rdm
 public abstract class Ennemi extends Acteur {
 
     protected int degat, range;
-    private int cooldown; //5 pour l'adepte
+    private final int cooldown; //5 pour l'adepte
     // Modes de comportement
     public static final int MODE_INACTIF = 0;    // Ne bouge pas, n'attaque pas
     public static final int MODE_AGGRESSIF = 1;  // Poursuit activement le héros
@@ -25,14 +25,14 @@ public abstract class Ennemi extends Acteur {
     private long dernierSpawn = 0;
     private int mode;
     private long dernierChangementMode;
-    private double zonePatrouilleX; // Point central de patrouille
-    private double rayonPatrouille = 100; // Rayon de patrouille
+    private final double zonePatrouilleX; // Point central de patrouille
+    private final double rayonPatrouille = 100; // Rayon de patrouille
     private boolean directionPatrouille = true; // true = droite, false = gauche
 
     private Queue<Point> chemin;
     private long dernierCalculChemin;
     private static final long INTERVALLE_CALCUL_CHEMIN = 1500; // Recalculer toutes les 1.5s (plus stable)
-    private double distanceDetection = 150;
+    private final double distanceDetection = 150;
 
 
     public Ennemi(int pv, int v, int degat, int range, double x, double y, int cooldown) {
@@ -52,10 +52,8 @@ public abstract class Ennemi extends Acteur {
     }
 // les fonctions hash code et equals permettent de faire des égalitées entre les ennemis et les points
     public boolean equals(Object obj) {
-        if (obj instanceof Point) {
-            Point p = (Point) obj;
-            if (getPosX() == p.x && getPosY() == p.y)
-                return true;
+        if (obj instanceof Point p) {
+            return getPosX() == p.x && getPosY() == p.y;
         }
         return false;
     }

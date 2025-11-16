@@ -15,7 +15,7 @@ public abstract class Acteur {
     public double vitesseX;
     private int pv;
     public static int compteur=1;
-    private String id;
+    private final String id;
     private double posX, posY;
     protected SimpleIntegerProperty ecu;
     public DoubleProperty x;

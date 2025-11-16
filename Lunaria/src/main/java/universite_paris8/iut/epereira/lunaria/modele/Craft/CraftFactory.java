@@ -12,16 +12,17 @@ import java.util.ArrayList;
 
 public abstract class CraftFactory {
 
-    private ArrayList<Item> recette;
-    private ArrayList<Integer> quantite;
+    private final ArrayList<Item> recette;
+    private final ArrayList<Integer> quantite;
     private Item resultat;
-    private OutilsFactory outilsFactory;
+    private final OutilsFactory outilsFactory;
 
     public CraftFactory( OutilsFactory outilsFactory) {
         this.outilsFactory = outilsFactory;
         recette = new ArrayList<>();
         quantite = new ArrayList<>();
     }
+
     public abstract Item creerResultat();
 
     public void addItem(Item item, int quantite) {
@@ -33,7 +34,6 @@ public abstract class CraftFactory {
 
     //regarde si le hero as tout les ingrédiant pour craft l'item
     public boolean craftable(){
-        boolean quit = true;
         boolean craftable = true;
         for(int j = 0; j< recette.size() && craftable;j++){
             //

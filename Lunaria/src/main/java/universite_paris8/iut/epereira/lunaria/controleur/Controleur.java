@@ -62,7 +62,7 @@ public class Controleur implements Initializable {
     private GestionSouris gestionSouris;
     private GestionInventaire gestionInventaire;
     private GestionBoucle gestionBoucle;
-    private List<VueActeur> vuesActeurs = new ArrayList<>();
+    private final List<VueActeur> vuesActeurs = new ArrayList<>();
     private VueHero v;
 
     //Vue Environnement

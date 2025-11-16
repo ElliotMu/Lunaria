@@ -10,24 +10,25 @@ import universite_paris8.iut.epereira.lunaria.modele.acteurs.Hero;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.mobPassif.Aleksa;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.mobPassif.Mouton;
 import universite_paris8.iut.epereira.lunaria.modele.acteurs.mobPassif.PNJ;
+import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Planche;
 import universite_paris8.iut.epereira.lunaria.modele.items.Consommables.Terre;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Environement {
     static private Environement uniqueInstance = null;
-    private int width;
-    private int height;
-    private ArrayList<Acteur> acteurs;
+    private final int width;
+    private final int height;
+    private final ArrayList<Acteur> acteurs;
     //rajouter une liste de spawns
-    private ArrayList<PNJ> pnjs;
-    private List<Acteur> acteursASupprimer = new ArrayList<>();
-    private List<Ennemi> EnnemiASpawner = new ArrayList<>();
+    private final ArrayList<PNJ> pnjs;
+    private final List<Acteur> acteursASupprimer = new ArrayList<>();
+    private final List<Ennemi> EnnemiASpawner = new ArrayList<>();
     // Spawner pour les ennemis
-    private BooleanProperty etatJour;    //permet de savoir si on est le jour ou la nuit
+    private final BooleanProperty etatJour;    //permet de savoir si on est le jour ou la nuit
     //true=jour, false=nuit
     private Inventaire marchand;
-    private ArrayList<CraftFactory> listeCraft;
+    private final ArrayList<CraftFactory> listeCraft;
 
     private Environement() {
         width = ConfigurationJeu.WIDTH_TILES * ConfigurationJeu.TAILLE_TUILE;
@@ -172,10 +173,7 @@ public class Environement {
     }
 
     public void changerEtatJour() {
-        if (etatJour.getValue())
-            etatJour.set(false);
-        else
-            etatJour.set(true);
+        etatJour.set(!etatJour.getValue());
     }
 
     public BooleanProperty getEtatJour(){
@@ -188,6 +186,8 @@ public class Environement {
         Item item = new Terre();
         Hero.getInstance().getInv().getListeditem().set(19, item);
         Hero.getInstance().getInv().getQuantite()[19].set(10);
+        Hero.getInstance().getInv().getListeditem().set(18,new Planche());
+        Hero.getInstance().getInv().getQuantite()[18].set(30);
     }
 
     public boolean placerBloc(int tuileX, int tuileY,Item itemEquipe) {

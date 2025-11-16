@@ -6,18 +6,18 @@ import universite_paris8.iut.epereira.lunaria.modele.Item;
 public class LoadImage {
 
 
-       private static Image imageVide = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/Vide.png"));
-       private static Image imageTerre = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/Terre.png"));
-       private static Image imageHerbe = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/Herbe.png"));
-       private static Image imageBuisson = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/Buisson.png"));
-       private static Image imageMur = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/MurEnPierre.png"));
-       private static Image imageBois = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/FondEnBois.png"));
-       private static Image imagePlanche = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/Planche.png"));
-       private static Image imagePiocheEnBois = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/PiocheEnBois.png"));
-       private static Image imageHacheEnBois = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/HacheEnBois.png"));
-       private static Image imageEpeeEnBois = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/EpeeEnBois.png"));
-       private static Image imageViandeMouton = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/ViandeMouton.png"));
-       private static Image imageFeuille = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/Feuille.png"));
+       private static final Image imageVide = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/Vide.png"));
+       private static final Image imageTerre = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/Terre.png"));
+       private static final Image imageHerbe = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/Herbe.png"));
+       private static final Image imageBuisson = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/Buisson.png"));
+       private static final Image imageMur = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/MurEnPierre.png"));
+       private static final Image imageBois = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/FondEnBois.png"));
+       private static final Image imagePlanche = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/Planche.png"));
+       private static final Image imagePiocheEnBois = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/PiocheEnBois.png"));
+       private static final Image imageHacheEnBois = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/HacheEnBois.png"));
+       private static final Image imageEpeeEnBois = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/EpeeEnBois.png"));
+       private static final Image imageViandeMouton = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/ViandeMouton.png"));
+       private static final Image imageFeuille = new Image(LoadImage.class.getResourceAsStream("/universite_paris8/iut/epereira/lunaria/DossierMap/Feuille.png"));
 
 
     public static Image selectImage(int id) {
